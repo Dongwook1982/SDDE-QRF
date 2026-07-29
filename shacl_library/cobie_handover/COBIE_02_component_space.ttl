@@ -1,0 +1,18 @@
+# Cobie 02 Component Space
+# Source: COBie 2.4 §4.4
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Cobie02ComponentSpaceShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcElement ;
+    sh:name "COBIE 02 component space (COBie 2.4 §4.4)" ;
+    sh:property [
+        sh:path ex:cobieComponentSpace ;
+        sh:minCount 1 ;
+        sh:message "All components must reference a COBie Space for asset location tracking (COBie 2.4 §4.4)." ;
+        sh:severity sh:Violation ;
+    ] .

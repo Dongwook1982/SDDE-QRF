@@ -1,0 +1,18 @@
+# Mat 19 Concrete Slump
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Mat19ConcreteSlumpShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcSlab ;
+    sh:name "MAT 19 concrete slump" ;
+    sh:property [
+        sh:path ex:concreteSlump ;
+        sh:datatype xsd:decimal ;
+        sh:maxInclusive 180 ;
+        sh:message "Fresh concrete slump must be ≤ 180 mm (KDS 24 14 21 §5.4.1.6, superplasticized mix)." ;
+        sh:severity sh:Violation ;
+    ] .

@@ -1,0 +1,18 @@
+# Fire 11 Structural Steel Fire
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Fire11StructuralSteelFireShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcMember ;
+    sh:name "FIRE 11 structural steel fire" ;
+    sh:property [
+        sh:path ex:fireProtectionThickness ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 20 ;
+        sh:message "Structural steel fire protection coating thickness must be ≥ 20 mm (KDS 24 10 11 §7.11)." ;
+        sh:severity sh:Violation ;
+    ] .

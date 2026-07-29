@@ -1,0 +1,18 @@
+# Load 15 Impact Factor
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Load15ImpactFactorShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcBeam ;
+    sh:name "LOAD 15 impact factor" ;
+    sh:property [
+        sh:path ex:dynamicLoadAllowance ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0.15 ;
+        sh:message "Dynamic load allowance (impact factor) must be ≥ 0.15 for girder fatigue (AASHTO LRFD §3.6.2.1)." ;
+        sh:severity sh:Violation ;
+    ] .

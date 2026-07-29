@@ -1,0 +1,19 @@
+# Mat 03 Compressive Strength Deck
+# Source: AASHTO LRFD §5.4.2.1
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Mat03CompressiveStrengthDeckShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcSlab ;
+    sh:name "MAT 03 compressive strength deck (AASHTO LRFD §5.4.2.1)" ;
+    sh:property [
+        sh:path ex:concreteGrade ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 30 ;
+        sh:message "Bridge deck concrete compressive strength must be ≥ 30 MPa (AASHTO LRFD §5.4.2.1)." ;
+        sh:severity sh:Violation ;
+    ] .

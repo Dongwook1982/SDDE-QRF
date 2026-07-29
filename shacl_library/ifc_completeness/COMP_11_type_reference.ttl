@@ -1,0 +1,17 @@
+# Comp 11 Type Reference
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Comp11TypeReferenceShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcElement ;
+    sh:name "COMP 11 type reference" ;
+    sh:property [
+        sh:path ex:typeObjectReference ;
+        sh:minCount 1 ;
+        sh:message "All IfcElement instances must reference a valid IfcTypeObject (IFC 4.3 schema)." ;
+        sh:severity sh:Violation ;
+    ] .

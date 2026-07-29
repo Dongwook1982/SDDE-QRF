@@ -1,0 +1,19 @@
+# Mat 04 Rebar Yield Strength
+# Source: KDS 24 14 21 §5.4.3
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Mat04RebarYieldStrengthShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcColumn ;
+    sh:name "MAT 04 rebar yield strength (KDS 24 14 21 §5.4.3)" ;
+    sh:property [
+        sh:path ex:rebarYieldStrength ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 400 ;
+        sh:message "Reinforcing steel yield strength must be ≥ 400 MPa (KDS 24 14 21 §5.4.3, AASHTO LRFD §5.4.3.1)." ;
+        sh:severity sh:Violation ;
+    ] .

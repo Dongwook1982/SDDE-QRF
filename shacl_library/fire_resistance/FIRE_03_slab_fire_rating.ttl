@@ -1,0 +1,19 @@
+# Fire 03 Slab Fire Rating
+# Source: KDS 24 10 11 §7.3
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Fire03SlabFireRatingShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcSlab ;
+    sh:name "FIRE 03 slab fire rating (KDS 24 10 11 §7.3)" ;
+    sh:property [
+        sh:path ex:fireRating ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 90 ;
+        sh:message "Bridge deck slab fire rating must be ≥ 90 min (KDS 24 10 11 §7.3)." ;
+        sh:severity sh:Violation ;
+    ] .

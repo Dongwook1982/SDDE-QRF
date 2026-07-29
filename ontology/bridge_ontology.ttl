@@ -1,0 +1,162 @@
+# Bridge Domain Ontology
+# SDDE-QRF — dlenc Bridge Ontology v1.0
+# Aligns ifcOWL 4.3 with bridge-specific engineering properties
+# Used by SHACL shapes and SWRL rules for property path resolution
+
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+@prefix schema:<https://schema.org/> .
+
+<https://dlenc.co.kr/bridge/ontology>
+    a owl:Ontology ;
+    rdfs:label "DL E&C Bridge Infrastructure Ontology" ;
+    rdfs:comment "Domain ontology for bridge infrastructure compliance checking and digital twin integration. Extends ifcOWL 4.3 with bridge-specific engineering properties encoded from KDS, AASHTO LRFD, and Eurocode 2." ;
+    owl:versionInfo "1.0.0" ;
+    schema:author "Dongwook Kim, DL E&C Co., Ltd." ;
+    schema:datePublished "2026-06-01" .
+
+# ─── Structural Properties ─────────────────────────────────────────────────
+
+ex:loadCapacity
+    a owl:DatatypeProperty ;
+    rdfs:label "Load Capacity" ;
+    rdfs:comment "Axial load capacity in kN. For bridge columns: ≥ 500 kN per KDS 24 14 21 §5.3.2." ;
+    rdfs:domain ifc:IfcColumn ;
+    rdfs:range xsd:decimal .
+
+ex:flexuralCapacity
+    a owl:DatatypeProperty ;
+    rdfs:label "Flexural Capacity" ;
+    rdfs:comment "Flexural moment capacity in kN·m. For PC girders: ≥ 2,000 kN·m per KDS 24 14 21 §5.3.3." ;
+    rdfs:domain ifc:IfcBeam ;
+    rdfs:range xsd:decimal .
+
+ex:shearCapacity
+    a owl:DatatypeProperty ;
+    rdfs:label "Shear Capacity" ;
+    rdfs:comment "Shear capacity in kN/m. For bridge deck slabs: ≥ 300 kN/m per KDS 24 14 21 §5.3.4." ;
+    rdfs:domain ifc:IfcSlab ;
+    rdfs:range xsd:decimal .
+
+# ─── Material Properties ───────────────────────────────────────────────────
+
+ex:concreteGrade
+    a owl:DatatypeProperty ;
+    rdfs:label "Concrete Compressive Strength" ;
+    rdfs:comment "28-day compressive strength in MPa (f'c). Minimum values: columns ≥ 30 MPa (KDS 24 14 21 §5.4.1), deck ≥ 30 MPa (AASHTO LRFD §5.4.2.1)." ;
+    rdfs:domain ifc:IfcStructuralMember ;
+    rdfs:range xsd:decimal .
+
+ex:rebarYieldStrength
+    a owl:DatatypeProperty ;
+    rdfs:label "Reinforcing Steel Yield Strength" ;
+    rdfs:comment "Yield strength of reinforcing steel in MPa (fy). Minimum: ≥ 400 MPa per KDS 24 14 21 §5.4.3." ;
+    rdfs:range xsd:decimal .
+
+ex:prestressTensileStrength
+    a owl:DatatypeProperty ;
+    rdfs:label "Prestressing Steel Tensile Strength" ;
+    rdfs:comment "Ultimate tensile strength of prestressing steel in MPa (fpu). Minimum: ≥ 1,860 MPa per KDS 24 14 21 §5.4.4." ;
+    rdfs:domain ifc:IfcBeam ;
+    rdfs:range xsd:decimal .
+
+# ─── Geometric Properties ──────────────────────────────────────────────────
+
+ex:concreteCoverDepth
+    a owl:DatatypeProperty ;
+    rdfs:label "Concrete Cover Depth" ;
+    rdfs:comment "Clear concrete cover in mm. Minimum for expressway bridge substructures: ≥ 60 mm per KDS 24 14 21 §4.2.1." ;
+    rdfs:range xsd:decimal .
+
+ex:crossSectionWidth
+    a owl:DatatypeProperty ;
+    rdfs:label "Cross Section Width" ;
+    rdfs:comment "Column or member cross-section width in mm. Minimum: ≥ 400 mm per KDS 24 14 21 §4.3." ;
+    rdfs:domain ifc:IfcColumn ;
+    rdfs:range xsd:decimal .
+
+ex:crossSectionDepth
+    a owl:DatatypeProperty ;
+    rdfs:label "Cross Section Depth" ;
+    rdfs:comment "Column or member cross-section depth in mm. Minimum: ≥ 400 mm per KDS 24 14 21 §4.3." ;
+    rdfs:domain ifc:IfcColumn ;
+    rdfs:range xsd:decimal .
+
+ex:effectiveDepth
+    a owl:DatatypeProperty ;
+    rdfs:label "Effective Depth" ;
+    rdfs:comment "Effective structural depth of PC girder in mm. Minimum: ≥ 1,200 mm for span ≥ 30 m per KDS 24 14 21 §4.4." ;
+    rdfs:domain ifc:IfcBeam ;
+    rdfs:range xsd:decimal .
+
+# ─── Fire Resistance Properties ────────────────────────────────────────────
+
+ex:fireRating
+    a owl:DatatypeProperty ;
+    rdfs:label "Fire Resistance Rating" ;
+    rdfs:comment "Fire resistance in minutes. Columns: ≥ 120 min (KDS 24 10 11 §7.1). Girders/slabs: ≥ 90 min (§7.2, §7.3)." ;
+    rdfs:range xsd:integer .
+
+ex:fireCoverDepth
+    a owl:DatatypeProperty ;
+    rdfs:label "Fire Cover Depth" ;
+    rdfs:comment "Additional concrete cover for fire-exposed elements in mm. Columns: ≥ 70 mm per KDS 24 10 11 §7.5." ;
+    rdfs:domain ifc:IfcColumn ;
+    rdfs:range xsd:decimal .
+
+# ─── Sensor / Digital Twin Properties ─────────────────────────────────────
+
+ex:sensorId
+    a owl:DatatypeProperty ;
+    rdfs:label "Sensor ID" ;
+    rdfs:comment "Unique identifier of the IoT/SHM sensor attached to this element." ;
+    rdfs:range xsd:string .
+
+ex:conditionIndex
+    a owl:DatatypeProperty ;
+    rdfs:label "Condition Index" ;
+    rdfs:comment "Current structural condition index C(t) in %. Threshold for maintenance: < 70%." ;
+    rdfs:range xsd:decimal .
+
+ex:remainingUsefulLife
+    a owl:DatatypeProperty ;
+    rdfs:label "Remaining Useful Life" ;
+    rdfs:comment "Estimated remaining useful life in years from logistic deterioration model. See Section Results." ;
+    rdfs:range xsd:decimal .
+
+ex:observationTimestamp
+    a owl:DatatypeProperty ;
+    rdfs:label "Observation Timestamp" ;
+    rdfs:comment "Unix timestamp (milliseconds) of the sensor observation." ;
+    rdfs:range xsd:long .
+
+# ─── Compliance Properties ─────────────────────────────────────────────────
+
+ex:complianceFlag
+    a owl:ObjectProperty ;
+    rdfs:label "Compliance Flag" ;
+    rdfs:comment "SHACL/SWRL compliance result. Values: ex:PASS, ex:FAIL_*, ex:WARN_*." ;
+    rdfs:range ex:ComplianceStatus .
+
+ex:violationMessage
+    a owl:DatatypeProperty ;
+    rdfs:label "Violation Message" ;
+    rdfs:comment "Human-readable description of the detected violation, including standard reference." ;
+    rdfs:range xsd:string .
+
+# ─── Enumerated values ─────────────────────────────────────────────────────
+
+ex:ComplianceStatus a owl:Class .
+ex:PASS            a ex:ComplianceStatus .
+ex:FAIL_CompressiveStrength a ex:ComplianceStatus .
+ex:FAIL_MinReinforcement    a ex:ComplianceStatus .
+ex:FAIL_MaxReinforcement    a ex:ComplianceStatus .
+ex:FAIL_PrestressJacking    a ex:ComplianceStatus .
+ex:FAIL_LoadCapacity        a ex:ComplianceStatus .
+ex:FAIL_FireRating          a ex:ComplianceStatus .
+ex:WARN_Slenderness         a ex:ComplianceStatus .
+ex:BridgeDeck a owl:NamedIndividual .

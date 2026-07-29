@@ -1,0 +1,17 @@
+# Comp 18 Quantity Takeoff
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Comp18QuantityTakeoffShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcBeam ;
+    sh:name "COMP 18 quantity takeoff" ;
+    sh:property [
+        sh:path ex:grossVolume ;
+        sh:minCount 1 ;
+        sh:message "Beams must have gross volume quantity defined for quantity take-off (IfcElementQuantity)." ;
+        sh:severity sh:Violation ;
+    ] .

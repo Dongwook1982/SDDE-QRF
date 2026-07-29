@@ -1,0 +1,18 @@
+# Geo 14 Girder Flange Width
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Geo14GirderFlangeWidthShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcBeam ;
+    sh:name "GEO 14 girder flange width" ;
+    sh:property [
+        sh:path ex:flangeWidth ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 400 ;
+        sh:message "PC girder top flange width must be ≥ 400 mm (KDS 24 14 21 §4.4.2)." ;
+        sh:severity sh:Violation ;
+    ] .

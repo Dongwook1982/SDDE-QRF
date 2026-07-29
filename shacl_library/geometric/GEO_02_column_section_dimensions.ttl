@@ -1,0 +1,26 @@
+# GEO-02: Bridge Column Section Dimensions
+# Source: KDS 24 14 21 §4.3 (minimum section dimensions for bridge columns)
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:ColumnSectionDimensionShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcColumn ;
+    sh:name "GEO-02 Column Section Dimensions (KDS 24 14 21 §4.3)" ;
+    sh:property [
+        sh:path ex:crossSectionWidth ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 400 ;
+        sh:message "Column cross-section width must be ≥ 400 mm (KDS 24 14 21 §4.3). Detected: {$value} mm." ;
+        sh:severity sh:Violation ;
+    ] ;
+    sh:property [
+        sh:path ex:crossSectionDepth ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 400 ;
+        sh:message "Column cross-section depth must be ≥ 400 mm (KDS 24 14 21 §4.3). Detected: {$value} mm." ;
+        sh:severity sh:Violation ;
+    ] .

@@ -1,0 +1,19 @@
+# Geo 05 Stirrup Spacing
+# Source: KDS 24 14 21 §4.6.2
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Geo05StirrupSpacingShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcMember ;
+    sh:name "Geo 05 Stirrup Spacing (§4.6.2)" ;
+    sh:property [
+        sh:path ex:stirrupSpacing ;
+        sh:datatype xsd:decimal ;
+        sh:maxInclusive 300 ;
+        sh:message "Maximum stirrup spacing must be ≤ 300 mm (KDS 24 14 21 §4.6.2)." ;
+        sh:severity sh:Violation ;
+    ] .

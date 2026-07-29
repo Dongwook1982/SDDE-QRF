@@ -1,0 +1,18 @@
+# Comp 05 Element Name
+# Source: buildingSMART IDM
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Comp05ElementNameShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcElement ;
+    sh:name "COMP 05 element name (buildingSMART IDM)" ;
+    sh:property [
+        sh:path ex:Name ;
+        sh:minCount 1 ;
+        sh:message "All IfcElement instances must have a Name attribute (buildingSMART IDM requirement)." ;
+        sh:severity sh:Violation ;
+    ] .

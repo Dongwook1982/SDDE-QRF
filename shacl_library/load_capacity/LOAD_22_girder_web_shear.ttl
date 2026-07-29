@@ -1,0 +1,18 @@
+# Load 22 Girder Web Shear
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Load22GirderWebShearShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcBeam ;
+    sh:name "LOAD 22 girder web shear" ;
+    sh:property [
+        sh:path ex:webShearStress ;
+        sh:datatype xsd:decimal ;
+        sh:maxInclusive 4.0 ;
+        sh:message "Girder web shear stress must be ≤ 4.0 MPa (KDS 24 14 21 §5.8.2, service limit)." ;
+        sh:severity sh:Violation ;
+    ] .

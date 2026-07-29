@@ -1,0 +1,18 @@
+# Comp 01 Column Material Defined
+# Source: buildingSMART IDM
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Comp01ColumnMaterialDefinedShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcColumn ;
+    sh:name "COMP 01 column material defined (buildingSMART IDM)" ;
+    sh:property [
+        sh:path ex:materialLayers ;
+        sh:minCount 1 ;
+        sh:message "Columns must have material layers defined (Pset_ColumnCommon or IfcMaterial association). buildingSMART IDM requirement." ;
+        sh:severity sh:Violation ;
+    ] .

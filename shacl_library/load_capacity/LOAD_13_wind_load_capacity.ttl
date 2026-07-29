@@ -1,0 +1,18 @@
+# Load 13 Wind Load Capacity
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Load13WindLoadCapacityShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcColumn ;
+    sh:name "LOAD 13 wind load capacity" ;
+    sh:property [
+        sh:path ex:windLoadCapacity ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 50 ;
+        sh:message "Column wind load capacity must be ≥ 50 kN/m² (KDS 24 14 21 §5.3.10, exposure B)." ;
+        sh:severity sh:Violation ;
+    ] .

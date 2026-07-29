@@ -1,0 +1,17 @@
+# Comp 16 Fire Rating Attr
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Comp16FireRatingAttrShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcColumn ;
+    sh:name "COMP 16 fire rating attr" ;
+    sh:property [
+        sh:path ex:fireRatingAttr ;
+        sh:minCount 1 ;
+        sh:message "IfcColumn must have FireRating attribute in Pset_ColumnCommon (buildingSMART IDM)." ;
+        sh:severity sh:Violation ;
+    ] .

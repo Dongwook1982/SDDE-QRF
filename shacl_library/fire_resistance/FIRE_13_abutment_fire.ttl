@@ -1,0 +1,18 @@
+# Fire 13 Abutment Fire
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Fire13AbutmentFireShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcWall ;
+    sh:name "FIRE 13 abutment fire" ;
+    sh:property [
+        sh:path ex:abutmentFireRating ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 90 ;
+        sh:message "Abutment back wall fire rating must be ≥ 90 min where adjacent to road (KDS 24 10 11 §7.13)." ;
+        sh:severity sh:Violation ;
+    ] .

@@ -1,0 +1,18 @@
+# Load 16 Scour Depth Check
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Load16ScourDepthCheckShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcPile ;
+    sh:name "LOAD 16 scour depth check" ;
+    sh:property [
+        sh:path ex:scourDepthAllowance ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 2000 ;
+        sh:message "Pile embedment below design scour depth must be ≥ 2,000 mm (KDS 24 14 21 §6.5.4)." ;
+        sh:severity sh:Violation ;
+    ] .

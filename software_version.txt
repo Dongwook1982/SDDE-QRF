@@ -1,0 +1,37 @@
+SDDE-QRF Software Version Information
+======================================
+Package version : 1.0.0
+Release date    : 2026-06-01
+Zenodo DOI      : https://doi.org/10.5281/zenodo.XXXXXXX
+GitHub tag      : v1.0.0
+
+Core dependencies (as validated in paper CPENG-8522):
+  Python         3.11
+  IfcOpenShell   0.7.0
+  RDFLib         6.3.2
+  PySHACL        0.23.0
+  Apache Jena    4.9.0
+  Apache Kafka   3.6.0
+  Apache Flink   1.18.0
+  GraphDB Free   10.6.0
+  Protégé        5.6.4
+  FastAPI        0.109.2
+  Docker         24.0.0
+
+Hardware used for validation:
+  CPU  : Intel Core i9-13900K (24 cores)
+  RAM  : 64 GB DDR5
+  SSD  : 4 TB NVMe
+
+OS: Ubuntu 22.04 LTS
+
+IFC validation dataset:
+  Entities : 245,321
+  Size     : 2.1 GB
+  Format   : IFC 4.3 (Autodesk Civil 3D 2024 export)
+  RDF triples: 1,847,432
+
+SHACL library:
+  Total shapes : 134
+  Categories   : 6 (geometric, material, fire, load, completeness, COBie)
+  Expert kappa : 0.84 (5 reviewers)

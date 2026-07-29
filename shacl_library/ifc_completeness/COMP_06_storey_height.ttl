@@ -1,0 +1,17 @@
+# Comp 06 Storey Height
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Comp06StoreyHeightShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcBuildingStorey ;
+    sh:name "COMP 06 storey height" ;
+    sh:property [
+        sh:path ex:elevation ;
+        sh:minCount 1 ;
+        sh:message "IfcBuildingStorey must have Elevation attribute defined (IFC 4.3 schema)." ;
+        sh:severity sh:Violation ;
+    ] .

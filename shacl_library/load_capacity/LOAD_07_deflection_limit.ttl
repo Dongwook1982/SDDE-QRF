@@ -1,0 +1,19 @@
+# Load 07 Deflection Limit
+# Source: AASHTO LRFD §2.5.2.6
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Load07DeflectionLimitShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcBeam ;
+    sh:name "LOAD 07 deflection limit (AASHTO LRFD §2.5.2.6)" ;
+    sh:property [
+        sh:path ex:deflectionRatio ;
+        sh:datatype xsd:decimal ;
+        sh:maxInclusive 0.00267 ;
+        sh:message "Live load deflection must not exceed span/375 (L/375 ≈ 0.00267 for standard spans; AASHTO LRFD §2.5.2.6)." ;
+        sh:severity sh:Violation ;
+    ] .

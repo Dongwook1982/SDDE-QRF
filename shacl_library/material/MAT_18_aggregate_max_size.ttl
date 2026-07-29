@@ -1,0 +1,18 @@
+# Mat 18 Aggregate Max Size
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Mat18AggregateMaxSizeShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcSlab ;
+    sh:name "MAT 18 aggregate max size" ;
+    sh:property [
+        sh:path ex:aggregateMaxSize ;
+        sh:datatype xsd:decimal ;
+        sh:maxInclusive 25 ;
+        sh:message "Coarse aggregate maximum size must be ≤ 25 mm for bridge deck (KDS 24 14 21 §5.4.1.5)." ;
+        sh:severity sh:Violation ;
+    ] .

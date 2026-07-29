@@ -1,0 +1,18 @@
+# Load 09 Bearing Rotation
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Load09BearingRotationShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcBuildingElementProxy ;
+    sh:name "LOAD 09 bearing rotation" ;
+    sh:property [
+        sh:path ex:bearingRotationCapacity ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0.01 ;
+        sh:message "Elastomeric bearing rotation capacity must be ≥ ±0.01 rad (KDS 24 14 21 §5.3.7.2)." ;
+        sh:severity sh:Violation ;
+    ] .

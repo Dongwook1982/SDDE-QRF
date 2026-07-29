@@ -1,0 +1,45 @@
+{
+  "$schema": "https://zenodo.org/schemas/deposits/records/legacyrecord.json",
+  "title": "SDDE-QRF: Validation Dataset and SHACL Rule Library for Standardized Digital Data Exchange in Infrastructure Management",
+  "description": "Dataset and source code for the SDDE-QRF framework (ASCE Journal of Computing in Civil Engineering, Manuscript CPENG-8522). Contains: (1) 245,321-entity IFC 4.3 bridge model (2.1 GB, 1,847,432 RDF triples); (2) 134 SHACL shapes in 6 categories (geometric, material, fire resistance, load capacity, IFC completeness, COBie handover), expert-verified with Cohen's κ = 0.84; (3) 22 SWRL rules; (4) Python 3.11 pipeline source code (IFC parser, compliance checker, digital twin streaming); (5) 5 reference IFC models with 47 known violations; (6) bridge domain ontology (ifcOWL 4.3 + KDS/AASHTO LRFD extensions); (7) Docker deployment configuration.",
+  "upload_type": "dataset",
+  "publication_date": "2026-06-01",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Kim, Dongwook",
+      "affiliation": "Civil Smart Engineering Team, Civil Engineering Division, DL E&C Co., Ltd., Seoul 03144, Republic of Korea",
+      "orcid": "0000-0002-0721-5114"
+    }
+  ],
+  "keywords": [
+    "BIM", "IFC 4.3", "SHACL", "SWRL", "digital twin",
+    "infrastructure management", "compliance checking",
+    "semantic web", "ontology", "quality review",
+    "bridge engineering", "structural health monitoring"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/dlenc-bridge/SDDE-QRF",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.1061/JCCEE5.CPENG-XXXX",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    }
+  ],
+  "references": [
+    "Kim, D. (2026). Standardized Digital Data Exchange and Quality Review Framework for Infrastructure Management. J. Comput. Civ. Eng., ASCE. Manuscript CPENG-8522.",
+    "Pauwels, P., and Terkaj, W. (2016). EXPRESS to OWL for construction industry: Towards a recommendable and usable ifcOWL ontology. Autom. Constr., 63, 100-133.",
+    "Battle, R., and Kolas, D. (2012). Enabling the geospatial Semantic Web with Parliament and GeoSPARQL. Semantic Web, 3(4), 355-370.",
+    "Landis, J.R., and Koch, G.G. (1977). The measurement of observer agreement for categorical data. Biometrics, 33(1), 159-174."
+  ],
+  "notes": "Ground truth: 116 violations established by 4-reviewer consensus (3 PE-certified bridge engineers + 1 author). Experimental results validated with paired t-tests: 46.2% reduction in data inconsistencies (t(9)=61.4, p<0.001), 60.1% reduction in compliance time (t(9)=18.3, p<0.001), false-negative rate reduced from 37.9% to 18.1% (t(2)=7.8, p=0.016)."
+}

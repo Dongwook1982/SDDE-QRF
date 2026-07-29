@@ -1,0 +1,18 @@
+# Load 10 Pile Cap Punching
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Load10PileCapPunchingShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcSlab ;
+    sh:name "LOAD 10 pile cap punching" ;
+    sh:property [
+        sh:path ex:punchingShearCapacity ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 500 ;
+        sh:message "Pile cap punching shear capacity must be ≥ 500 kN (KDS 24 14 21 §5.3.8)." ;
+        sh:severity sh:Violation ;
+    ] .

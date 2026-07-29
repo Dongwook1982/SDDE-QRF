@@ -1,0 +1,19 @@
+# GEO-03: Bridge Beam Effective Depth
+# Source: KDS 24 14 21 §4.4 (minimum effective depth for PC girders)
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:BeamEffectiveDepthShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcBeam ;
+    sh:name "GEO-03 Beam Effective Depth (KDS 24 14 21 §4.4)" ;
+    sh:property [
+        sh:path ex:effectiveDepth ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 1200 ;
+        sh:message "PC girder effective depth must be ≥ 1,200 mm for expressway bridges with span ≥ 30 m (KDS 24 14 21 §4.4). Detected: {$value} mm." ;
+        sh:severity sh:Violation ;
+    ] .

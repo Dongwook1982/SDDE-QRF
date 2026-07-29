@@ -1,0 +1,18 @@
+# Mat 20 Prestress Initial Loss
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Mat20PrestressInitialLossShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcBeam ;
+    sh:name "MAT 20 prestress initial loss" ;
+    sh:property [
+        sh:path ex:initialPrestressLoss ;
+        sh:datatype xsd:decimal ;
+        sh:maxInclusive 15 ;
+        sh:message "Initial prestress loss must be ≤ 15% of initial jacking force (KDS 24 14 21 §5.6.4)." ;
+        sh:severity sh:Violation ;
+    ] .

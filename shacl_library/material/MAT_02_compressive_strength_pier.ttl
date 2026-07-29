@@ -1,0 +1,19 @@
+# Mat 02 Compressive Strength Pier
+# Source: KDS 24 14 21 §5.4.2
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Mat02CompressiveStrengthPierShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcMember ;
+    sh:name "MAT 02 compressive strength pier (KDS 24 14 21 §5.4.2)" ;
+    sh:property [
+        sh:path ex:concreteGrade ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 27 ;
+        sh:message "Pier concrete compressive strength must be ≥ 27 MPa (KDS 24 14 21 §5.4.2)." ;
+        sh:severity sh:Violation ;
+    ] .

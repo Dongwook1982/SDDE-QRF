@@ -1,0 +1,18 @@
+# Load 25 Crack Width
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Load25CrackWidthShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcSlab ;
+    sh:name "LOAD 25 crack width" ;
+    sh:property [
+        sh:path ex:maxCrackWidth ;
+        sh:datatype xsd:decimal ;
+        sh:maxInclusive 0.3 ;
+        sh:message "Maximum permissible crack width must be ≤ 0.3 mm under service load (Eurocode 2 §7.3.1)." ;
+        sh:severity sh:Violation ;
+    ] .

@@ -1,0 +1,15 @@
+ISO-10303-21;
+HEADER;
+FILE_DESCRIPTION(('ViewDefinition [CoordinationView]'),'2;1');
+FILE_NAME('ref_model_05_mixed_violations.ifc','2026-01-01T00:00:00',('Dongwook Kim'),
+('DL E&C Co., Ltd.'),'IfcOpenShell 0.7.0','SDDE-QRF Reference Model 05',
+'SDDE-QRF — Mixed Violations Test Set');
+FILE_SCHEMA(('IFC4X3_ADD2'));
+ENDSEC;
+DATA;
+/* Reference Model 05: Mixed Violations */
+/* Contains pre-defined violations across load_capacity, fire_resistance, and completeness categories */
+/* Total violation count documented in data/reference_models/README.md */
+#1 = IFCPROJECT('3SiAR0qv8HuO00005DLENC', $, 'Reference Bridge Project 05', $, $, $, $, $, $);
+ENDSEC;
+END-ISO-10303-21;

@@ -1,0 +1,19 @@
+# Geo 04 Slab Thickness
+# Source: KDS 24 14 21 §4.5
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Geo04SlabThicknessShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcSlab ;
+    sh:name "Geo 04 Slab Thickness (§4.5)" ;
+    sh:property [
+        sh:path ex:slabThickness ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 200 ;
+        sh:message "Deck slab thickness must be ≥ 200 mm (KDS 24 14 21 §4.5)." ;
+        sh:severity sh:Violation ;
+    ] .

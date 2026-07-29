@@ -1,0 +1,79 @@
+cff-version: 1.2.0
+message: "If you use this software or dataset, please cite it as below."
+type: software
+title: "SDDE-QRF: Standardized Digital Data Exchange and Quality Review Framework for Infrastructure Management"
+abstract: >
+  Four-layer open-source framework for standardized digital data exchange and
+  automated quality review in civil infrastructure management, integrating
+  IFC 4.3, 134 SHACL shapes, 22 SWRL rules, and a real-time MQTT–Kafka–Flink
+  digital twin pipeline. Validated on a 245,321-entity bridge IFC dataset.
+version: "1.0.0"
+date-released: "2026-06-01"
+doi: 10.5281/zenodo.XXXXXXX
+url: https://github.com/dlenc-bridge/SDDE-QRF
+repository-code: https://github.com/dlenc-bridge/SDDE-QRF
+license: MIT
+keywords:
+  - BIM
+  - IFC 4.3
+  - SHACL
+  - digital twin
+  - infrastructure management
+  - compliance checking
+  - semantic web
+  - ontology
+  - quality review
+authors:
+  - family-names: Kim
+    given-names: Dongwook
+    orcid: https://orcid.org/0000-0002-0721-5114
+    affiliation: >
+      Civil Smart Engineering Team, Civil Engineering Division,
+      DL E&C Co., Ltd., Seoul 03144, Republic of Korea
+    email: clearup7@nate.com
+preferred-citation:
+  type: article
+  title: >
+    Standardized Digital Data Exchange and Quality Review Framework
+    for Infrastructure Management
+  authors:
+    - family-names: Kim
+      given-names: Dongwook
+      orcid: https://orcid.org/0000-0002-0721-5114
+      affiliation: >
+        Civil Smart Engineering Team, Civil Engineering Division,
+        DL E&C Co., Ltd., Seoul 03144, Republic of Korea
+  journal: "Journal of Computing in Civil Engineering"
+  publisher:
+    name: "American Society of Civil Engineers"
+  year: 2026
+  month: 6
+  doi: 10.1061/JCCEE5.CPENG-XXXX
+  url: https://ascelibrary.org/doi/10.1061/JCCEE5.CPENG-XXXX
+  version: "1.0.0"
+  repository-code: https://github.com/dlenc-bridge/SDDE-QRF
+  notes: "Manuscript CPENG-8522. Dataset DOI: 10.5281/zenodo.XXXXXXX"
+  abstract: >
+    This paper presents and validates a standardized digital data exchange and
+    quality review framework comprising four layers: IFC 4.3 data standardization,
+    134-shape SHACL rule encoding, automated compliance checking (46.2% reduction
+    in inconsistencies; 60.1% reduction in compliance time), and real-time digital
+    twin integration (225 ms end-to-end latency over 26.7 million sensor events).
+references:
+  - type: software
+    title: "IfcOpenShell"
+    version: "0.7.0"
+    url: https://ifcopenshell.org
+  - type: software
+    title: "PySHACL"
+    version: "0.23.0"
+    url: https://github.com/RDFLib/pySHACL
+  - type: software
+    title: "Apache Kafka"
+    version: "3.6"
+    url: https://kafka.apache.org
+  - type: standard
+    title: "IFC 4.3"
+    institution:
+      name: "buildingSMART International"
+    url: https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/

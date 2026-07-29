@@ -1,0 +1,18 @@
+# Load 08 Column Seismic Shear
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Load08ColumnSeismicShearShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcColumn ;
+    sh:name "LOAD 08 column seismic shear" ;
+    sh:property [
+        sh:path ex:seismicShearCapacity ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 150 ;
+        sh:message "Column seismic shear capacity must be ≥ 150 kN (KDS 24 14 21 §5.12.2, seismic zone 1)." ;
+        sh:severity sh:Violation ;
+    ] .

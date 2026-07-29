@@ -1,0 +1,17 @@
+# Comp 14 Classification
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Comp14ClassificationShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcElement ;
+    sh:name "COMP 14 classification" ;
+    sh:property [
+        sh:path ex:classificationReference ;
+        sh:minCount 1 ;
+        sh:message "Structural elements must include a classification reference (OmniClass or KCS classification)." ;
+        sh:severity sh:Violation ;
+    ] .

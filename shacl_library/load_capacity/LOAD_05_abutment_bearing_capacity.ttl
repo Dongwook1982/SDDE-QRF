@@ -1,0 +1,19 @@
+# Load 05 Abutment Bearing Capacity
+# Source: KDS 24 14 21 §5.3.6
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Load05AbutmentBearingCapacityShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcWall ;
+    sh:name "LOAD 05 abutment bearing capacity (KDS 24 14 21 §5.3.6)" ;
+    sh:property [
+        sh:path ex:bearingCapacity ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 150 ;
+        sh:message "Abutment foundation bearing capacity must be ≥ 150 kPa (KDS 24 14 21 §5.3.6)." ;
+        sh:severity sh:Violation ;
+    ] .

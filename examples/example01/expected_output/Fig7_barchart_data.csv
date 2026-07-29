@@ -1,0 +1,5 @@
+source,before,after,reduction_pct
+BIM models,120,65,45.8
+GIS/Geospatial,80,42,47.5
+IoT/Sensor,95,50,47.4
+FM/COBie,110,60,45.5

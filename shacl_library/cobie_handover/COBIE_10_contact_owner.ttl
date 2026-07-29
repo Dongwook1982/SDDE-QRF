@@ -1,0 +1,17 @@
+# Cobie 10 Contact Owner
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Cobie10ContactOwnerShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcOrganization ;
+    sh:name "COBIE 10 contact owner" ;
+    sh:property [
+        sh:path ex:cobieContactName ;
+        sh:minCount 1 ;
+        sh:message "Asset owner contact information must be provided (COBie 2.4 §2)." ;
+        sh:severity sh:Violation ;
+    ] .

@@ -1,0 +1,17 @@
+# Cobie 07 Spare Parts
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Cobie07SparePartsShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcTypeObject ;
+    sh:name "COBIE 07 spare parts" ;
+    sh:property [
+        sh:path ex:cobieSparePartRequired ;
+        sh:minCount 1 ;
+        sh:message "Equipment types must specify spare part requirements (COBie 2.4 §7)." ;
+        sh:severity sh:Violation ;
+    ] .

@@ -1,0 +1,17 @@
+# Cobie 11 Installation Date
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Cobie11InstallationDateShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcElement ;
+    sh:name "COBIE 11 installation date" ;
+    sh:property [
+        sh:path ex:cobieInstallationDate ;
+        sh:minCount 1 ;
+        sh:message "Component installation date must be recorded for FM asset tracking (COBie 2.4 §4.7)." ;
+        sh:severity sh:Violation ;
+    ] .

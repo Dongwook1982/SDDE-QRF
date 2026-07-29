@@ -1,0 +1,25 @@
+# SDDE-QRF Pipeline Configuration
+# Edit paths to match your local environment
+
+data_standardization:
+  ifc_path: "data/bridge_model.ifc"
+  ontology_path: "ontology/bridge_ontology.ttl"
+  rdf_output: "results/bridge_model.ttl"
+  include_geometry: false
+
+compliance_checking:
+  shapes_dir: "shacl_library/"
+  report_output: "results/validation_report.jsonld"
+  inference: "rdfs"          # none | rdfs | owlrl
+
+digital_twin:
+  enabled: false             # Set to true to enable streaming
+  kafka_bootstrap: "localhost:9092"
+  graphdb_url: "http://localhost:7200"
+  guid_lookup: "data/sensor_guid_lookup.json"
+  window_ms: 500
+  topics:
+    - "bridge.strain"
+    - "bridge.vibration"
+    - "bridge.crack"
+    - "bridge.scada"

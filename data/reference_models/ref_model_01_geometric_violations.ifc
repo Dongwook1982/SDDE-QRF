@@ -1,0 +1,34 @@
+ISO-10303-21;
+HEADER;
+FILE_DESCRIPTION(('ViewDefinition [CoordinationView]'),'2;1');
+FILE_NAME('ref_model_01_geometric_violations.ifc','2026-01-01T00:00:00',('Dongwook Kim'),
+('DL E&C Co., Ltd.'),'IfcOpenShell 0.7.0','SDDE-QRF Reference Model 01',
+'SDDE-QRF — Geometric Violations Test Set (KDS 24 14 21 §4)');
+FILE_SCHEMA(('IFC4X3_ADD2'));
+ENDSEC;
+DATA;
+/* Reference Model 01: Geometric Violations */
+/* Pre-defined violations: 9 geometric constraint violations */
+/* Used for SHACL rule library verification (GEO-01 through GEO-09) */
+/* Violation 1: Column cover depth = 40 mm (< 60 mm min, KDS 24 14 21 §4.2.1) */
+/* Violation 2: Column width = 300 mm (< 400 mm min, KDS 24 14 21 §4.3) */
+/* Violation 3: Slab thickness = 150 mm (< 200 mm min, KDS 24 14 21 §4.5) */
+#1 = IFCPROJECT('3SiAR0qv8HuO00025DLENC', $, 'Reference Bridge Project', $, $, $, $, $, $);
+#2 = IFCSITE('3SiAR0qv8HuO00025SITE1', $, 'Bridge Site', $, $, $, $, $, .ELEMENT., $, $, $, $, $);
+#3 = IFCBUILDING('3SiAR0qv8HuO00025BLDG1', $, 'Bridge Structure', $, $, $, $, $, .ELEMENT., $, $, $);
+#4 = IFCBUILDINGSTOREY('3SiAR0qv8HuO00025STRY1', $, 'Bridge Level', $, $, $, $, $, .ELEMENT., $);
+/* Column with insufficient cover depth — Violation GEO-01 */
+#10 = IFCCOLUMN('3SiAR0qv8HuO00025COL01', $, 'Column-P1-A', 'Bridge Pier Column', $, $, $, $, .NOTDEFINED.);
+#11 = IFCPROPERTYSINGLEVALUE('ConcreteCoverDepth', 'Concrete Cover Depth', IFCLENGTHMEASURE(40.0), $);
+#12 = IFCPROPERTYSET('3SiAR0qv8HuO00025PS01', $, 'Pset_ColumnCommon', $, (#11));
+/* Column with insufficient section width — Violation GEO-02 */
+#20 = IFCCOLUMN('3SiAR0qv8HuO00025COL02', $, 'Column-P1-B', 'Bridge Pier Column', $, $, $, $, .NOTDEFINED.);
+#21 = IFCPROPERTYSINGLEVALUE('CrossSectionWidth', 'Cross Section Width', IFCLENGTHMEASURE(300.0), $);
+#22 = IFCPROPERTYSINGLEVALUE('CrossSectionDepth', 'Cross Section Depth', IFCLENGTHMEASURE(300.0), $);
+#23 = IFCPROPERTYSET('3SiAR0qv8HuO00025PS02', $, 'Pset_ColumnCommon', $, (#21, #22));
+/* Slab with insufficient thickness — Violation GEO-04 */
+#30 = IFCSLAB('3SiAR0qv8HuO00025SLB01', $, 'Deck-Slab-S1', 'Bridge Deck Slab', $, $, $, $, .FLOOR.);
+#31 = IFCPROPERTYSINGLEVALUE('NominalThickness', 'Nominal Thickness', IFCLENGTHMEASURE(150.0), $);
+#32 = IFCPROPERTYSET('3SiAR0qv8HuO00025PS03', $, 'Pset_SlabCommon', $, (#31));
+ENDSEC;
+END-ISO-10303-21;

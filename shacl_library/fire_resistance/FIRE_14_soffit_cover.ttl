@@ -1,0 +1,18 @@
+# Fire 14 Soffit Cover
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Fire14SoffitCoverShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcSlab ;
+    sh:name "FIRE 14 soffit cover" ;
+    sh:property [
+        sh:path ex:soffitConcreteCover ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 50 ;
+        sh:message "Soffit concrete cover for fire protection must be ≥ 50 mm (KDS 24 10 11 §7.14)." ;
+        sh:severity sh:Violation ;
+    ] .

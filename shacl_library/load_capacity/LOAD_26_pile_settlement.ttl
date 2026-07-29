@@ -1,0 +1,18 @@
+# Load 26 Pile Settlement
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Load26PileSettlementShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcPile ;
+    sh:name "LOAD 26 pile settlement" ;
+    sh:property [
+        sh:path ex:pilePredictedSettlement ;
+        sh:datatype xsd:decimal ;
+        sh:maxInclusive 25 ;
+        sh:message "Predicted pile head settlement under service load must be ≤ 25 mm (KDS 24 14 21 §6.5.5)." ;
+        sh:severity sh:Violation ;
+    ] .

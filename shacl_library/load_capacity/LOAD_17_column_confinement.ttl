@@ -1,0 +1,18 @@
+# Load 17 Column Confinement
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Load17ColumnConfinementShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcColumn ;
+    sh:name "LOAD 17 column confinement" ;
+    sh:property [
+        sh:path ex:confinementReinfRatio ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0.005 ;
+        sh:message "Seismic confinement steel ratio must be ≥ 0.005 (KDS 24 14 21 §5.12.3)." ;
+        sh:severity sh:Violation ;
+    ] .

@@ -1,0 +1,17 @@
+# Cobie 05 Type Expectedlife
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Cobie05TypeExpectedlifeShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcTypeObject ;
+    sh:name "COBIE 05 type expectedlife" ;
+    sh:property [
+        sh:path ex:cobieExpectedLife ;
+        sh:minCount 1 ;
+        sh:message "Component type expected service life must be specified for FM lifecycle planning (COBie 2.4 §5.3)." ;
+        sh:severity sh:Violation ;
+    ] .

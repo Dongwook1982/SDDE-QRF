@@ -1,0 +1,18 @@
+# Geo 20 Railing Height
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Geo20RailingHeightShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcRailing ;
+    sh:name "GEO 20 railing height" ;
+    sh:property [
+        sh:path ex:railingHeight ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 1100 ;
+        sh:message "Bridge railing height must be ≥ 1,100 mm (KDS 24 14 21 §7.3.1)." ;
+        sh:severity sh:Violation ;
+    ] .

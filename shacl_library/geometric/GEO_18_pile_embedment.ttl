@@ -1,0 +1,18 @@
+# Geo 18 Pile Embedment
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Geo18PileEmbedmentShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcPile ;
+    sh:name "GEO 18 pile embedment" ;
+    sh:property [
+        sh:path ex:pileEmbedment ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 600 ;
+        sh:message "Pile embedment into pile cap must be ≥ 600 mm (KDS 24 14 21 §6.5.3)." ;
+        sh:severity sh:Violation ;
+    ] .

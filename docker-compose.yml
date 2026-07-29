@@ -1,0 +1,103 @@
+version: "3.9"
+
+services:
+  # Apache Jena Fuseki (SPARQL endpoint + OWL/SWRL reasoning)
+  fuseki:
+    image: stain/jena-fuseki:4.9.0
+    container_name: sdde_fuseki
+    ports:
+      - "3030:3030"
+    environment:
+      - ADMIN_PASSWORD=sdde_admin
+      - JVM_ARGS=-Xmx4g
+    volumes:
+      - ./volumes/fuseki:/fuseki
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3030/$/ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # GraphDB (RDF triple store)
+  graphdb:
+    image: ontotext/graphdb:10.6.0
+    container_name: sdde_graphdb
+    ports:
+      - "7200:7200"
+    volumes:
+      - ./volumes/graphdb:/opt/graphdb/home
+    environment:
+      - GDB_HEAP_SIZE=4g
+
+  # Eclipse Mosquitto (MQTT broker)
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: sdde_mqtt
+    ports:
+      - "1883:1883"
+      - "8883:8883"   # TLS
+    volumes:
+      - ./config/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
+      - ./config/mosquitto/certs:/mosquitto/certs
+
+  # Apache Zookeeper (required for Kafka)
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.6.0
+    container_name: sdde_zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+
+  # Apache Kafka 3.6
+  kafka:
+    image: confluentinc/cp-kafka:7.6.0
+    container_name: sdde_kafka
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+
+  # SDDE-QRF Application (compliance + standardization)
+  sdde_app:
+    build: .
+    container_name: sdde_app
+    depends_on:
+      fuseki:
+        condition: service_healthy
+      graphdb:
+        condition: service_started
+      kafka:
+        condition: service_started
+    volumes:
+      - ./data:/app/data
+      - ./shacl_library:/app/shacl_library
+      - ./swrl_rules:/app/swrl_rules
+      - ./ontology:/app/ontology
+      - ./results:/app/results
+    environment:
+      - FUSEKI_URL=http://fuseki:3030
+      - GRAPHDB_URL=http://graphdb:7200
+      - KAFKA_BOOTSTRAP=kafka:9092
+      - MQTT_HOST=mosquitto
+    ports:
+      - "8000:8000"   # FastAPI REST endpoint
+
+  # FastAPI REST endpoint
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: sdde_api
+    depends_on:
+      - sdde_app
+    ports:
+      - "8080:8000"
+
+volumes:
+  fuseki_data:
+  graphdb_data:

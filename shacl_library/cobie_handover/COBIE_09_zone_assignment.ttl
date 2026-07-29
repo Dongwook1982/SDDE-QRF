@@ -1,0 +1,17 @@
+# Cobie 09 Zone Assignment
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Cobie09ZoneAssignmentShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcElement ;
+    sh:name "COBIE 09 zone assignment" ;
+    sh:property [
+        sh:path ex:cobieZoneAssignment ;
+        sh:minCount 1 ;
+        sh:message "Components must be assigned to maintenance zones (COBie 2.4 §3.5)." ;
+        sh:severity sh:Violation ;
+    ] .

@@ -1,0 +1,17 @@
+# Cobie 08 Job Schedule
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Cobie08JobScheduleShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcTypeObject ;
+    sh:name "COBIE 08 job schedule" ;
+    sh:property [
+        sh:path ex:cobieMaintenanceSchedule ;
+        sh:minCount 1 ;
+        sh:message "Maintenance job schedules must be linked for all equipment types (COBie 2.4 §8)." ;
+        sh:severity sh:Violation ;
+    ] .

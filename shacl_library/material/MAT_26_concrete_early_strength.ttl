@@ -1,0 +1,18 @@
+# Mat 26 Concrete Early Strength
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Mat26ConcreteEarlyStrengthShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcBeam ;
+    sh:name "MAT 26 concrete early strength" ;
+    sh:property [
+        sh:path ex:concreteEarlyStrength ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 24 ;
+        sh:message "Minimum 3-day compressive strength for post-tensioning release must be ≥ 24 MPa (KDS 24 14 21 §5.6.2)." ;
+        sh:severity sh:Violation ;
+    ] .

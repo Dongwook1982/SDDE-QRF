@@ -1,0 +1,17 @@
+# Comp 12 Ifc Description
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Comp12IfcDescriptionShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcElement ;
+    sh:name "COMP 12 ifc description" ;
+    sh:property [
+        sh:path ex:description ;
+        sh:minCount 1 ;
+        sh:message "All structural elements must include a Description attribute (buildingSMART IDM §3.2)." ;
+        sh:severity sh:Violation ;
+    ] .

@@ -1,0 +1,19 @@
+# Mat 07 Waterproofing Membrane
+# Source: KDS 24 14 21 §5.4.6
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Mat07WaterproofingMembraneShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcCovering ;
+    sh:name "MAT 07 waterproofing membrane (KDS 24 14 21 §5.4.6)" ;
+    sh:property [
+        sh:path ex:waterproofingThickness ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 4 ;
+        sh:message "Bridge deck waterproofing membrane thickness must be ≥ 4 mm (KDS 24 14 21 §5.4.6)." ;
+        sh:severity sh:Violation ;
+    ] .

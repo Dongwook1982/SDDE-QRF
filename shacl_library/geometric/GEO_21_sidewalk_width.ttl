@@ -1,0 +1,18 @@
+# Geo 21 Sidewalk Width
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Geo21SidewalkWidthShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcSlab ;
+    sh:name "GEO 21 sidewalk width" ;
+    sh:property [
+        sh:path ex:sidewalkWidth ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 2500 ;
+        sh:message "Pedestrian sidewalk width must be ≥ 2,500 mm where provided (KDS 24 14 21 §7.4.2)." ;
+        sh:severity sh:Violation ;
+    ] .

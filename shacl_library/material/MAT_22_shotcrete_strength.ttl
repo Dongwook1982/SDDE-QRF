@@ -1,0 +1,18 @@
+# Mat 22 Shotcrete Strength
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Mat22ShotcreteStrengthShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcWall ;
+    sh:name "MAT 22 shotcrete strength" ;
+    sh:property [
+        sh:path ex:shotcreteStrength ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 25 ;
+        sh:message "Shotcrete compressive strength for earth retaining must be ≥ 25 MPa (KDS 24 14 21 §5.4.8)." ;
+        sh:severity sh:Violation ;
+    ] .

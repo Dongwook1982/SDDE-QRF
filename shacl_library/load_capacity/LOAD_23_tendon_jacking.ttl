@@ -1,0 +1,18 @@
+# Load 23 Tendon Jacking
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Load23TendonJackingShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcBeam ;
+    sh:name "LOAD 23 tendon jacking" ;
+    sh:property [
+        sh:path ex:jackingStressRatio ;
+        sh:datatype xsd:decimal ;
+        sh:maxInclusive 0.8 ;
+        sh:message "Tendon jacking stress must be ≤ 0.80 fpu (KDS 24 14 21 §5.6.1)." ;
+        sh:severity sh:Violation ;
+    ] .

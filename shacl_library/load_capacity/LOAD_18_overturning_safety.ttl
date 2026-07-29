@@ -1,0 +1,18 @@
+# Load 18 Overturning Safety
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Load18OverturningSafetyShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcWall ;
+    sh:name "LOAD 18 overturning safety" ;
+    sh:property [
+        sh:path ex:overturningFoS ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 2.0 ;
+        sh:message "Abutment overturning factor of safety must be ≥ 2.0 (KDS 24 14 21 §6.2.4)." ;
+        sh:severity sh:Violation ;
+    ] .

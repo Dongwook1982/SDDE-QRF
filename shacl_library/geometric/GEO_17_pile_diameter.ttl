@@ -1,0 +1,18 @@
+# Geo 17 Pile Diameter
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Geo17PileDiameterShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcPile ;
+    sh:name "GEO 17 pile diameter" ;
+    sh:property [
+        sh:path ex:pileDiameter ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 400 ;
+        sh:message "Cast-in-place concrete pile diameter must be ≥ 400 mm (KDS 24 14 21 §6.5.2)." ;
+        sh:severity sh:Violation ;
+    ] .

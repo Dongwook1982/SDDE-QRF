@@ -1,0 +1,18 @@
+# Mat 29 Admixture Chloride
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Mat29AdmixtureChlorideShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcSlab ;
+    sh:name "MAT 29 admixture chloride" ;
+    sh:property [
+        sh:path ex:admixtureChlorideContent ;
+        sh:datatype xsd:decimal ;
+        sh:maxInclusive 0.1 ;
+        sh:message "Admixture chloride content must be ≤ 0.1% by mass of cement (ASTM C494)." ;
+        sh:severity sh:Violation ;
+    ] .

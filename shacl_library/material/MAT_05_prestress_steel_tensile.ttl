@@ -1,0 +1,19 @@
+# Mat 05 Prestress Steel Tensile
+# Source: KDS 24 14 21 §5.4.4
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Mat05PrestressSteelTensileShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcBeam ;
+    sh:name "MAT 05 prestress steel tensile (KDS 24 14 21 §5.4.4)" ;
+    sh:property [
+        sh:path ex:prestressTensileStrength ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 1860 ;
+        sh:message "Prestressing steel tensile strength must be ≥ 1,860 MPa (KDS 24 14 21 §5.4.4)." ;
+        sh:severity sh:Violation ;
+    ] .

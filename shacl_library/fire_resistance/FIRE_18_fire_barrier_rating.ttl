@@ -1,0 +1,18 @@
+# Fire 18 Fire Barrier Rating
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Fire18FireBarrierRatingShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcWall ;
+    sh:name "FIRE 18 fire barrier rating" ;
+    sh:property [
+        sh:path ex:fireBarrierRating ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 120 ;
+        sh:message "Fire barrier at expansion joint must be ≥ 120 min (KDS 24 10 11 §7.17)." ;
+        sh:severity sh:Violation ;
+    ] .

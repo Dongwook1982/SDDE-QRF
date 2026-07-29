@@ -1,0 +1,19 @@
+# Geo 07 Pier Cap Width
+# Source: KDS 24 14 21 §4.9
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Geo07PierCapWidthShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcBeam ;
+    sh:name "Geo 07 Pier Cap Width (§4.9)" ;
+    sh:property [
+        sh:path ex:pierCapWidth ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 800 ;
+        sh:message "Pier cap width must be ≥ 800 mm (KDS 24 14 21 §4.9)." ;
+        sh:severity sh:Violation ;
+    ] .

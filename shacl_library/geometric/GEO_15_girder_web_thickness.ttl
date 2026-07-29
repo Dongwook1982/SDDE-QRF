@@ -1,0 +1,18 @@
+# Geo 15 Girder Web Thickness
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Geo15GirderWebThicknessShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcBeam ;
+    sh:name "GEO 15 girder web thickness" ;
+    sh:property [
+        sh:path ex:webThickness ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 150 ;
+        sh:message "PC girder web thickness must be ≥ 150 mm (KDS 24 14 21 §4.4.3)." ;
+        sh:severity sh:Violation ;
+    ] .

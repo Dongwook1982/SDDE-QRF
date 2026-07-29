@@ -1,0 +1,18 @@
+# Geo 11 Column Spiral Pitch
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Geo11ColumnSpiralPitchShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcColumn ;
+    sh:name "GEO 11 column spiral pitch" ;
+    sh:property [
+        sh:path ex:spiralPitch ;
+        sh:datatype xsd:decimal ;
+        sh:maxInclusive 100 ;
+        sh:message "Spiral/hoop tie pitch must be ≤ 100 mm for seismic zone (KDS 24 14 21 §4.6.3)." ;
+        sh:severity sh:Violation ;
+    ] .

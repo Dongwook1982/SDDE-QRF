@@ -1,0 +1,17 @@
+# Load 12 Connection Fatigue
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Load12ConnectionFatigueShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcMember ;
+    sh:name "LOAD 12 connection fatigue" ;
+    sh:property [
+        sh:path ex:fatigueCategoryRating ;
+        sh:minCount 1 ;
+        sh:message "Connection fatigue category must be documented (AASHTO LRFD §6.6.1.2)." ;
+        sh:severity sh:Violation ;
+    ] .

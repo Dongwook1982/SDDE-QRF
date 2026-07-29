@@ -1,0 +1,18 @@
+# Load 28 Roadway Clearance
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Load28RoadwayClearanceShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcSpace ;
+    sh:name "LOAD 28 roadway clearance" ;
+    sh:property [
+        sh:path ex:verticalClearance ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 4700 ;
+        sh:message "Minimum vertical clearance over roadway must be ≥ 4,700 mm (KDS 24 14 21 §3.2.1)." ;
+        sh:severity sh:Violation ;
+    ] .

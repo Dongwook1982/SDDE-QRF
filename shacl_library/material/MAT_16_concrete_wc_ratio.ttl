@@ -1,0 +1,18 @@
+# Mat 16 Concrete Wc Ratio
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Mat16ConcreteWcRatioShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcSlab ;
+    sh:name "MAT 16 concrete wc ratio" ;
+    sh:property [
+        sh:path ex:waterCementRatio ;
+        sh:datatype xsd:decimal ;
+        sh:maxInclusive 0.45 ;
+        sh:message "Water-cement ratio of bridge deck concrete must be ≤ 0.45 (AASHTO LRFD §5.4.2.2)." ;
+        sh:severity sh:Violation ;
+    ] .

@@ -1,0 +1,18 @@
+# Fire 15 Deck Rebar Cover Fire
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Fire15DeckRebarCoverFireShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcSlab ;
+    sh:name "FIRE 15 deck rebar cover fire" ;
+    sh:property [
+        sh:path ex:rebarCoverFire ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 40 ;
+        sh:message "Deck top reinforcement cover for fire protection must be ≥ 40 mm (KDS 24 10 11 §7.15)." ;
+        sh:severity sh:Violation ;
+    ] .

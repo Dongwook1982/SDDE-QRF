@@ -1,0 +1,18 @@
+# Fire 16 Tunnel Portal Fire
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Fire16TunnelPortalFireShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcCurtainWall ;
+    sh:name "FIRE 16 tunnel portal fire" ;
+    sh:property [
+        sh:path ex:tunnelPortalFireRating ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 180 ;
+        sh:message "Tunnel portal structure fire rating must be ≥ 180 min (KDS 24 10 11 §8.1)." ;
+        sh:severity sh:Violation ;
+    ] .

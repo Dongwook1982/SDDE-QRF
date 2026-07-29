@@ -1,0 +1,19 @@
+# Fire 05 Cover Fire Exposed
+# Source: KDS 24 10 11 §7.5
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Fire05CoverFireExposedShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcColumn ;
+    sh:name "FIRE 05 cover fire exposed (KDS 24 10 11 §7.5)" ;
+    sh:property [
+        sh:path ex:fireCoverDepth ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 70 ;
+        sh:message "Concrete cover for fire-exposed bridge columns must be ≥ 70 mm (KDS 24 10 11 §7.5)." ;
+        sh:severity sh:Violation ;
+    ] .

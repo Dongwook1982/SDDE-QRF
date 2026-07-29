@@ -1,0 +1,19 @@
+# Geo 09 Abutment Width
+# Source: KDS 24 14 21 §4.11
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Geo09AbutmentWidthShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcWall ;
+    sh:name "Geo 09 Abutment Width (§4.11)" ;
+    sh:property [
+        sh:path ex:abutmentWidth ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 1000 ;
+        sh:message "Abutment wall width must be ≥ 1,000 mm (KDS 24 14 21 §4.11)." ;
+        sh:severity sh:Violation ;
+    ] .

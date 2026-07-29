@@ -1,0 +1,18 @@
+# Comp 03 Slab Thickness Defined
+# Source: buildingSMART IDM
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Comp03SlabThicknessDefinedShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcSlab ;
+    sh:name "COMP 03 slab thickness defined (buildingSMART IDM)" ;
+    sh:property [
+        sh:path ex:nominalThickness ;
+        sh:minCount 1 ;
+        sh:message "Slabs must have nominal thickness defined (Pset_SlabCommon.NominalThickness). buildingSMART IDM requirement." ;
+        sh:severity sh:Violation ;
+    ] .

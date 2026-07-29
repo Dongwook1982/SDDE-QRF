@@ -1,0 +1,6 @@
+Data Source Type,Before (n),After (n),Reduction (%),sigma (n),95pct CI (%)
+BIM models (IFC 4.3),120,65,45.8,2.3,"[44.3,47.3]"
+GIS/geospatial,80,42,47.5,1.8,"[46.4,48.6]"
+IoT/sensor metadata,95,50,47.4,2.6,"[45.8,49.0]"
+FM/COBie handover data,110,60,45.5,1.9,"[44.3,46.7]"
+Total,405,217,46.2,2.1,"[44.8,47.6]"

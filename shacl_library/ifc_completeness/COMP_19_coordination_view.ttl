@@ -1,0 +1,17 @@
+# Comp 19 Coordination View
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Comp19CoordinationViewShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcElement ;
+    sh:name "COMP 19 coordination view" ;
+    sh:property [
+        sh:path ex:productRepresentation ;
+        sh:minCount 1 ;
+        sh:message "All elements must have product representation for coordination view (IFC 4.3 CoordinationView2.0)." ;
+        sh:severity sh:Violation ;
+    ] .

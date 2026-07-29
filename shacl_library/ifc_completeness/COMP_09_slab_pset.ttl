@@ -1,0 +1,17 @@
+# Comp 09 Slab Pset
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Comp09SlabPsetShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcSlab ;
+    sh:name "COMP 09 slab pset" ;
+    sh:property [
+        sh:path ex:Pset_SlabCommon ;
+        sh:minCount 1 ;
+        sh:message "IfcSlab must have Pset_SlabCommon property set (buildingSMART IDM)." ;
+        sh:severity sh:Violation ;
+    ] .

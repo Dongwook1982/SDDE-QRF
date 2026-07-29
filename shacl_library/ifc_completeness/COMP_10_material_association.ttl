@@ -1,0 +1,17 @@
+# Comp 10 Material Association
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Comp10MaterialAssociationShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcElement ;
+    sh:name "COMP 10 material association" ;
+    sh:property [
+        sh:path ex:materialConstituentSet ;
+        sh:minCount 1 ;
+        sh:message "All structural elements must have IfcMaterial or IfcMaterialConstituentSet association (buildingSMART IDM)." ;
+        sh:severity sh:Violation ;
+    ] .

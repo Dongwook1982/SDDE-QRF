@@ -1,0 +1,19 @@
+# Fire 01 Column Fire Rating
+# Source: KDS 24 10 11 §7.1
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Fire01ColumnFireRatingShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcColumn ;
+    sh:name "FIRE 01 column fire rating (KDS 24 10 11 §7.1)" ;
+    sh:property [
+        sh:path ex:fireRating ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 120 ;
+        sh:message "Bridge column fire rating must be ≥ 120 min (KDS 24 10 11 §7.1). Expressway bridge substructures in fire-risk zones." ;
+        sh:severity sh:Violation ;
+    ] .

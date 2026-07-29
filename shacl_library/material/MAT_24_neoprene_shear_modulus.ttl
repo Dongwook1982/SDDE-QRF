@@ -1,0 +1,18 @@
+# Mat 24 Neoprene Shear Modulus
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Mat24NeopreneShearModulusShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcBuildingElementProxy ;
+    sh:name "MAT 24 neoprene shear modulus" ;
+    sh:property [
+        sh:path ex:neopreneShearModulus ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0.7 ;
+        sh:message "Neoprene bearing shear modulus must be ≥ 0.7 MPa at -20°C (KDS 24 14 21 §5.4.5.3)." ;
+        sh:severity sh:Violation ;
+    ] .

@@ -1,0 +1,18 @@
+# Geo 12 Pier Wall Thickness
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Geo12PierWallThicknessShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcWall ;
+    sh:name "GEO 12 pier wall thickness" ;
+    sh:property [
+        sh:path ex:wallThickness ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 300 ;
+        sh:message "Pier wall thickness must be ≥ 300 mm (KDS 24 14 21 §4.7)." ;
+        sh:severity sh:Violation ;
+    ] .

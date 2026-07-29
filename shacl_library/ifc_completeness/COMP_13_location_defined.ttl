@@ -1,0 +1,17 @@
+# Comp 13 Location Defined
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Comp13LocationDefinedShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcElement ;
+    sh:name "COMP 13 location defined" ;
+    sh:property [
+        sh:path ex:objectPlacement ;
+        sh:minCount 1 ;
+        sh:message "All IfcElement instances must have ObjectPlacement defined (IFC 4.3 schema requirement)." ;
+        sh:severity sh:Violation ;
+    ] .

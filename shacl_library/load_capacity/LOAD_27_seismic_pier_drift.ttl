@@ -1,0 +1,18 @@
+# Load 27 Seismic Pier Drift
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Load27SeismicPierDriftShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcColumn ;
+    sh:name "LOAD 27 seismic pier drift" ;
+    sh:property [
+        sh:path ex:seismicDriftRatio ;
+        sh:datatype xsd:decimal ;
+        sh:maxInclusive 0.02 ;
+        sh:message "Pier seismic drift ratio must be ≤ 2% under design earthquake (KDS 24 17 11 §7.3.4)." ;
+        sh:severity sh:Violation ;
+    ] .

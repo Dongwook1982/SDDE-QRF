@@ -1,0 +1,28 @@
+# GEO-01: Bridge Column Cover Depth
+# Source: KDS 24 14 21 §4.2.1 (minimum concrete cover depth for bridge columns)
+# Expert-verified: 2026-01-15
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+@prefix kds:   <https://dlenc.co.kr/bridge/kds#> .
+
+ex:ColumnCoverDepthShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcColumn ;
+    sh:name "GEO-01 Column Cover Depth (KDS 24 14 21 §4.2.1)" ;
+    sh:description "Concrete cover depth for bridge columns must meet minimum requirements per KDS 24 14 21 §4.2.1. Minimum cover: 60 mm for expressway bridge substructures." ;
+    sh:property [
+        sh:path ex:concreteCoverDepth ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 60 ;
+        sh:message "Column concrete cover depth must be ≥ 60 mm (KDS 24 14 21 §4.2.1, expressway bridge substructures). Detected: {$value} mm." ;
+        sh:severity sh:Violation ;
+    ] ;
+    sh:property [
+        sh:path ex:concreteCoverDepth ;
+        sh:minCount 1 ;
+        sh:message "Concrete cover depth (ex:concreteCoverDepth) is not specified for this column. IFC attribute completeness violation." ;
+        sh:severity sh:Violation ;
+    ] .

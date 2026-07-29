@@ -1,0 +1,19 @@
+# Load 01 Column Axial Capacity
+# Source: KDS 24 14 21 §5.3.2
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Load01ColumnAxialCapacityShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcColumn ;
+    sh:name "LOAD 01 column axial capacity (KDS 24 14 21 §5.3.2)" ;
+    sh:property [
+        sh:path ex:loadCapacity ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 500 ;
+        sh:message "Column axial load capacity must be ≥ 500 kN (KDS 24 14 21 §5.3.2). Expressway bridge piers." ;
+        sh:severity sh:Violation ;
+    ] .

@@ -1,0 +1,18 @@
+# Load 19 Sliding Safety
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Load19SlidingSafetyShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcWall ;
+    sh:name "LOAD 19 sliding safety" ;
+    sh:property [
+        sh:path ex:slidingFoS ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 1.5 ;
+        sh:message "Abutment sliding factor of safety must be ≥ 1.5 (KDS 24 14 21 §6.2.5)." ;
+        sh:severity sh:Violation ;
+    ] .

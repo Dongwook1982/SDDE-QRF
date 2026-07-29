@@ -1,0 +1,19 @@
+# Load 06 Bearing Vertical Load
+# Source: KDS 24 14 21 §5.3.7
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Load06BearingVerticalLoadShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcBuildingElementProxy ;
+    sh:name "LOAD 06 bearing vertical load (KDS 24 14 21 §5.3.7)" ;
+    sh:property [
+        sh:path ex:verticalLoadCapacity ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 1000 ;
+        sh:message "Elastomeric bearing vertical load capacity must be ≥ 1,000 kN (KDS 24 14 21 §5.3.7, AASHTO LRFD §14.7)." ;
+        sh:severity sh:Violation ;
+    ] .

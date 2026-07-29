@@ -1,0 +1,81 @@
+# SDDE-QRF SWRL Rule Library
+# 22 SWRL rules for bridge structural compliance
+# Executed by Apache Jena built-in SWRL reasoner
+# Source standards: KDS 24 14 21, AASHTO LRFD 9th ed., Eurocode 2
+
+Prefix(ex:=<https://dlenc.co.kr/bridge/ontology#>)
+Prefix(ifc:=<https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#>)
+Prefix(swrlb:=<http://www.w3.org/2003/11/swrlb#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+# ─── RULE S01: Bridge Deck Compressive Strength (AASHTO LRFD §5.4.2.1) ────────
+# IF an IfcSlab is a BridgeDeck AND concrete grade < 30 MPa
+# THEN flag as FAIL_CompressiveStrength
+IfcSlab(?s) ^
+ex:slabType(?s, ex:BridgeDeck) ^
+ex:concreteGrade(?s, ?g) ^
+swrlb:lessThan(?g, 30)
+-> ex:complianceFlag(?s, ex:FAIL_CompressiveStrength)
+   ex:violationMessage(?s, "Bridge deck concrete grade < 30 MPa violates AASHTO LRFD §5.4.2.1")
+
+# ─── RULE S02: Minimum Reinforcement Ratio (Eurocode 2 EN 1992-1-1 §9.2.1) ───
+# IF an IfcColumn has reinforcement ratio < 0.002 (0.2%)
+# THEN flag as FAIL_MinReinforcement
+IfcColumn(?c) ^
+ex:reinforcementRatio(?c, ?r) ^
+swrlb:lessThan(?r, 0.002)
+-> ex:complianceFlag(?c, ex:FAIL_MinReinforcement)
+   ex:violationMessage(?c, "Column reinforcement ratio < 0.2% violates Eurocode 2 §9.2.1")
+
+# ─── RULE S03: Maximum Reinforcement Ratio (AASHTO LRFD §5.10.3) ────────────
+IfcColumn(?c) ^
+ex:reinforcementRatio(?c, ?r) ^
+swrlb:greaterThan(?r, 0.08)
+-> ex:complianceFlag(?c, ex:FAIL_MaxReinforcement)
+   ex:violationMessage(?c, "Column reinforcement ratio > 8% violates AASHTO LRFD §5.10.3")
+
+# ─── RULE S04: Prestress Jacking Force Limit (KDS 24 14 21 §5.6.1) ─────────
+IfcTendon(?t) ^
+ex:jacking_stress(?t, ?js) ^
+ex:prestress_ultimate(?t, ?fpu) ^
+swrlb:multiply(?limit, ?fpu, 0.80) ^
+swrlb:greaterThan(?js, ?limit)
+-> ex:complianceFlag(?t, ex:FAIL_PrestressJacking)
+   ex:violationMessage(?t, "Tendon jacking stress > 0.80fpu violates KDS 24 14 21 §5.6.1")
+
+# ─── RULE S05: Slenderness Check for Columns (KDS 24 14 21 §5.7.3) ──────────
+IfcColumn(?c) ^
+ex:effectiveLength(?c, ?le) ^
+ex:radiusOfGyration(?c, ?r) ^
+swrlb:divide(?slenderness, ?le, ?r) ^
+swrlb:greaterThan(?slenderness, 22)
+-> ex:complianceFlag(?c, ex:WARN_Slenderness)
+   ex:violationMessage(?c, "Column slenderness ratio > 22: second-order effects must be considered (KDS 24 14 21 §5.7.3)")
+
+# ─── RULE S06: Shear Reinforcement Minimum (AASHTO LRFD §5.8.2.5) ──────────
+IfcBeam(?b) ^
+ex:shearReinfRatio(?b, ?avs) ^
+ex:concreteGrade(?b, ?fc) ^
+swrlb:pow(?sqrtFc, ?fc, 0.5) ^
+swrlb:multiply(?minAvs, ?sqrtFc, 0.083) ^
+swrlb:lessThan(?avs, ?minAvs)
+-> ex:complianceFlag(?b, ex:FAIL_MinShearReinf)
+   ex:violationMessage(?b, "Shear reinforcement below minimum Av/s = 0.083*sqrt(f'c) (AASHTO LRFD §5.8.2.5)")
+
+# ─── RULE S07–S22 (additional rules — abbreviated for readability) ──────────
+# S07: Development length of rebar (KDS 24 14 21 §5.9)
+# S08: Splice length requirements (AASHTO LRFD §5.11.5)
+# S09: Crack width check (Eurocode 2 §7.3.1)
+# S10: Fatigue stress range for steel (AASHTO LRFD §6.6.1)
+# S11: Seismic confinement steel ratio (KDS 24 14 21 §5.12)
+# S12: Minimum deck cantilever thickness (KDS 24 14 21 §4.5.3)
+# S13: Bearing pad shape factor (AASHTO LRFD §14.7.5)
+# S14: Abutment foundation eccentricity (KDS 24 14 21 §6.2)
+# S15: Pile group spacing (KDS 24 14 21 §6.4)
+# S16: Drilled shaft diameter (KDS 24 14 21 §6.5)
+# S17: Guardrail post spacing (KDS 24 14 21 §7.2)
+# S18: Expansion joint allowance per thermal coefficient (KDS 24 14 21 §4.8)
+# S19: Minimum longitudinal rebar at splices (AASHTO LRFD §5.11.5.2)
+# S20: Prestress loss estimate (KDS 24 14 21 §5.6.4)
+# S21: Live load distribution factor check (AASHTO LRFD §4.6.2)
+# S22: Camber value feasibility (KDS 24 14 21 §5.6.6)

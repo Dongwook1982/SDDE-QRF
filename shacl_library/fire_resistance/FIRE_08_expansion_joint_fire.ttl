@@ -1,0 +1,18 @@
+# Fire 08 Expansion Joint Fire
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Fire08ExpansionJointFireShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcBuildingElementProxy ;
+    sh:name "FIRE 08 expansion joint fire" ;
+    sh:property [
+        sh:path ex:fireResistanceJoint ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 60 ;
+        sh:message "Expansion joint fire resistance must be ≥ 60 min (KDS 24 10 11 §7.8)." ;
+        sh:severity sh:Violation ;
+    ] .

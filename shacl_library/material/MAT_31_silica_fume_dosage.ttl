@@ -1,0 +1,18 @@
+# Mat 31 Silica Fume Dosage
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Mat31SilicaFumeDosageShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcSlab ;
+    sh:name "MAT 31 silica fume dosage" ;
+    sh:property [
+        sh:path ex:silicaFumeDosage ;
+        sh:datatype xsd:decimal ;
+        sh:maxInclusive 10 ;
+        sh:message "Silica fume dosage must be ≤ 10% of cementitious content (AASHTO LRFD §5.4.2.4)." ;
+        sh:severity sh:Violation ;
+    ] .

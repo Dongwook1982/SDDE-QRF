@@ -1,0 +1,18 @@
+# Mat 15 Concrete Air Content
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Mat15ConcreteAirContentShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcColumn ;
+    sh:name "MAT 15 concrete air content" ;
+    sh:property [
+        sh:path ex:concreteAirContent ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 4.5 ;
+        sh:message "Air-entrained concrete air content must be ≥ 4.5% for freeze-thaw exposure (KDS 24 14 21 §5.4.1.4)." ;
+        sh:severity sh:Violation ;
+    ] .

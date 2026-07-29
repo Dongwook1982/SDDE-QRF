@@ -1,0 +1,18 @@
+# Comp 04 Element Global Id
+# Source: IFC 4.3 Schema
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Comp04ElementGlobalIdShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcElement ;
+    sh:name "COMP 04 element global id (IFC 4.3 Schema)" ;
+    sh:property [
+        sh:path ex:GlobalId ;
+        sh:minCount 1 ;
+        sh:message "All IfcElement instances must have a non-empty GlobalId (IFC 4.3 schema requirement)." ;
+        sh:severity sh:Violation ;
+    ] .

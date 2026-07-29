@@ -1,0 +1,18 @@
+# Cobie 04 Type Warranty
+# Source: COBie 2.4 §5.2
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Cobie04TypeWarrantyShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcTypeObject ;
+    sh:name "COBIE 04 type warranty (COBie 2.4 §5.2)" ;
+    sh:property [
+        sh:path ex:cobieWarrantyDuration ;
+        sh:minCount 1 ;
+        sh:message "Equipment type warranty duration must be specified (COBie 2.4 §5.2)." ;
+        sh:severity sh:Violation ;
+    ] .

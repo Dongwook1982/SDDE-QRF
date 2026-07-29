@@ -1,0 +1,18 @@
+# Fire 09 Drainage Channel Fire
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Fire09DrainageChannelFireShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcBuildingElementProxy ;
+    sh:name "FIRE 09 drainage channel fire" ;
+    sh:property [
+        sh:path ex:drainageFireRating ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 30 ;
+        sh:message "Bridge drainage channel fire resistance must be ≥ 30 min (KDS 24 10 11 §7.9)." ;
+        sh:severity sh:Violation ;
+    ] .

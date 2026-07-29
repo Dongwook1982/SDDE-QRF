@@ -1,0 +1,18 @@
+# Fire 17 Fireproofing Bond
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Fire17FireproofingBondShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcBuildingElementProxy ;
+    sh:name "FIRE 17 fireproofing bond" ;
+    sh:property [
+        sh:path ex:fireproofBondStrength ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0.2 ;
+        sh:message "Spray-applied fireproofing bond strength must be ≥ 0.2 MPa (UL 1709 / KDS 24 10 11 §7.16)." ;
+        sh:severity sh:Violation ;
+    ] .

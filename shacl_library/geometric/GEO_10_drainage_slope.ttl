@@ -1,0 +1,19 @@
+# Geo 10 Drainage Slope
+# Source: KDS 24 14 21 §4.12
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Geo10DrainageSlopeShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcSlab ;
+    sh:name "Geo 10 Drainage Slope (§4.12)" ;
+    sh:property [
+        sh:path ex:drainageSlope ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 2 ;
+        sh:message "Bridge deck drainage slope must be ≥ 2% (KDS 24 14 21 §4.12)." ;
+        sh:severity sh:Violation ;
+    ] .

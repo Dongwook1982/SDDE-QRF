@@ -1,0 +1,27 @@
+ISO-10303-21;
+HEADER;
+FILE_DESCRIPTION(('ViewDefinition [CoordinationView]'),'2;1');
+FILE_NAME('ref_model_02_material_violations.ifc','2026-01-01T00:00:00',('Dongwook Kim'),
+('DL E&C Co., Ltd.'),'IfcOpenShell 0.7.0','SDDE-QRF Reference Model 02',
+'SDDE-QRF — Material Violations Test Set (KDS 24 14 21 §5.4, AASHTO LRFD §5.4)');
+FILE_SCHEMA(('IFC4X3_ADD2'));
+ENDSEC;
+DATA;
+/* Reference Model 02: Material Specification Violations */
+/* Pre-defined violations: 9 material constraint violations */
+/* Violation 1: Column concrete grade = 24 MPa (< 30 MPa min, KDS 24 14 21 §5.4.1) */
+/* Violation 2: Deck concrete grade = 25 MPa (< 30 MPa min, AASHTO LRFD §5.4.2.1) */
+/* Violation 3: Rebar yield strength = 300 MPa (< 400 MPa, KDS 24 14 21 §5.4.3) */
+#1 = IFCPROJECT('3SiAR0qv8HuO00025DLENC', $, 'Reference Bridge Project', $, $, $, $, $, $);
+/* Column with sub-standard concrete — Violation MAT-01 */
+#10 = IFCCOLUMN('3SiAR0qv8HuO00025COL03', $, 'Column-P2-A', 'Bridge Pier Column', $, $, $, $, .NOTDEFINED.);
+#11 = IFCPROPERTYSINGLEVALUE('ConcreteGrade', 'Concrete Compressive Strength', IFCPRESSSUREMEASURE(24.0), $);
+#12 = IFCPROPERTYSINGLEVALUE('RebarYieldStrength', 'Rebar Yield Strength', IFCPRESSSUREMEASURE(300.0), $);
+#13 = IFCPROPERTYSET('3SiAR0qv8HuO00025PS10', $, 'Pset_ColumnCommon', $, (#11, #12));
+/* Bridge deck with sub-standard concrete — Violation MAT-03 */
+#20 = IFCSLAB('3SiAR0qv8HuO00025SLB02', $, 'Deck-S2', 'Bridge Deck', $, $, $, $, .FLOOR.);
+#21 = IFCPROPERTYSINGLEVALUE('ConcreteGrade', 'Concrete Compressive Strength', IFCPRESSSUREMEASURE(25.0), $);
+#22 = IFCPROPERTYSINGLEVALUE('SlabType', 'Slab Type', IFCLABEL('BridgeDeck'), $);
+#23 = IFCPROPERTYSET('3SiAR0qv8HuO00025PS11', $, 'Pset_SlabCommon', $, (#21, #22));
+ENDSEC;
+END-ISO-10303-21;

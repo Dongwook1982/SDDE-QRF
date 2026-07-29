@@ -1,0 +1,18 @@
+# Geo 13 Approach Slab Length
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Geo13ApproachSlabLengthShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcSlab ;
+    sh:name "GEO 13 approach slab length" ;
+    sh:property [
+        sh:path ex:approachSlabLength ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 3000 ;
+        sh:message "Approach slab length must be ≥ 3,000 mm (KDS 24 14 21 §4.8.2)." ;
+        sh:severity sh:Violation ;
+    ] .

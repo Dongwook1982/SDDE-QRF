@@ -1,0 +1,17 @@
+# Comp 17 Structural Analysis
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Comp17StructuralAnalysisShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcStructuralMember ;
+    sh:name "COMP 17 structural analysis" ;
+    sh:property [
+        sh:path ex:analysisResultRef ;
+        sh:minCount 1 ;
+        sh:message "Structural members should reference structural analysis results (IfcStructuralAnalysisModel)." ;
+        sh:severity sh:Violation ;
+    ] .

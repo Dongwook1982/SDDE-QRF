@@ -1,0 +1,19 @@
+# Fire 06 Protective Coating
+# Source: KDS 24 10 11 §7.6
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Fire06ProtectiveCoatingShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcBeam ;
+    sh:name "FIRE 06 protective coating (KDS 24 10 11 §7.6)" ;
+    sh:property [
+        sh:path ex:fireProtectionApplied ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ;
+        sh:message "PC girders must have fire protection treatment documented (KDS 24 10 11 §7.6)." ;
+        sh:severity sh:Violation ;
+    ] .

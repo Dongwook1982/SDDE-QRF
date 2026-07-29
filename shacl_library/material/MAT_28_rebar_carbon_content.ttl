@@ -1,0 +1,18 @@
+# Mat 28 Rebar Carbon Content
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Mat28RebarCarbonContentShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcColumn ;
+    sh:name "MAT 28 rebar carbon content" ;
+    sh:property [
+        sh:path ex:rebarCarbonEquivalent ;
+        sh:datatype xsd:decimal ;
+        sh:maxInclusive 0.55 ;
+        sh:message "Carbon equivalent for rebar weldability must be ≤ 0.55 (KDS/KS D 3504)." ;
+        sh:severity sh:Violation ;
+    ] .

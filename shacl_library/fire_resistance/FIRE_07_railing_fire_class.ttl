@@ -1,0 +1,17 @@
+# Fire 07 Railing Fire Class
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Fire07RailingFireClassShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcRailing ;
+    sh:name "FIRE 07 railing fire class" ;
+    sh:property [
+        sh:path ex:fireClass ;
+        sh:minCount 1 ;
+        sh:message "Bridge railing fire class must be specified for fire-risk tunnels (KDS 24 10 11 §7.7)." ;
+        sh:severity sh:Violation ;
+    ] .

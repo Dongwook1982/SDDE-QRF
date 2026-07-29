@@ -1,0 +1,19 @@
+# Load 03 Slab Shear Capacity
+# Source: KDS 24 14 21 §5.3.4
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#> .
+@prefix ex:    <https://dlenc.co.kr/bridge/ontology#> .
+
+ex:Load03SlabShearCapacityShape
+    a sh:NodeShape ;
+    sh:targetClass ifc:IfcSlab ;
+    sh:name "LOAD 03 slab shear capacity (KDS 24 14 21 §5.3.4)" ;
+    sh:property [
+        sh:path ex:shearCapacity ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 300 ;
+        sh:message "Bridge deck slab shear capacity must be ≥ 300 kN/m (KDS 24 14 21 §5.3.4)." ;
+        sh:severity sh:Violation ;
+    ] .
