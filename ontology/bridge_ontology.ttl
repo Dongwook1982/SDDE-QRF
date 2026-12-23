@@ -15,7 +15,7 @@
     a owl:Ontology ;
     rdfs:label "DL E&C Bridge Infrastructure Ontology" ;
     rdfs:comment "Domain ontology for bridge infrastructure compliance checking and digital twin integration. Extends ifcOWL 4.3 with bridge-specific engineering properties encoded from KDS, AASHTO LRFD, and Eurocode 2." ;
-    owl:versionInfo "1.0.0" ;
+    owl:versionInfo "1.1.0" ;
     schema:author "Dongwook Kim, DL E&C Co., Ltd." ;
     schema:datePublished "2026-06-01" .
 
@@ -99,7 +99,7 @@ ex:fireRating
     a owl:DatatypeProperty ;
     rdfs:label "Fire Resistance Rating" ;
     rdfs:comment "Fire resistance in minutes. Columns: ≥ 120 min (KDS 24 10 11 §7.1). Girders/slabs: ≥ 90 min (§7.2, §7.3)." ;
-    rdfs:range xsd:integer .
+    rdfs:range xsd:decimal .
 
 ex:fireCoverDepth
     a owl:DatatypeProperty ;
@@ -115,6 +115,12 @@ ex:sensorId
     rdfs:label "Sensor ID" ;
     rdfs:comment "Unique identifier of the IoT/SHM sensor attached to this element." ;
     rdfs:range xsd:string .
+
+ex:strainMicrostrain
+    a owl:DatatypeProperty ;
+    rdfs:label "Strain" ;
+    rdfs:comment "Strain gauge reading in microstrain (1e-6 m/m). Strain gauges report strain, not stress." ;
+    rdfs:range xsd:decimal .
 
 ex:conditionIndex
     a owl:DatatypeProperty ;
@@ -160,3 +166,20 @@ ex:FAIL_LoadCapacity        a ex:ComplianceStatus .
 ex:FAIL_FireRating          a ex:ComplianceStatus .
 ex:WARN_Slenderness         a ex:ComplianceStatus .
 ex:BridgeDeck a owl:NamedIndividual .
+ex:FAIL_Camber a ex:ComplianceStatus .
+ex:FAIL_CantileverThickness a ex:ComplianceStatus .
+ex:FAIL_CrackWidth a ex:ComplianceStatus .
+ex:FAIL_DevelopmentLength a ex:ComplianceStatus .
+ex:FAIL_DistributionFactor a ex:ComplianceStatus .
+ex:FAIL_Eccentricity a ex:ComplianceStatus .
+ex:FAIL_Fatigue a ex:ComplianceStatus .
+ex:FAIL_JointMovement a ex:ComplianceStatus .
+ex:FAIL_MinShearReinf a ex:ComplianceStatus .
+ex:FAIL_PileSpacing a ex:ComplianceStatus .
+ex:FAIL_PostSpacing a ex:ComplianceStatus .
+ex:FAIL_PrestressLoss a ex:ComplianceStatus .
+ex:FAIL_SeismicConfinement a ex:ComplianceStatus .
+ex:FAIL_ShaftDiameter a ex:ComplianceStatus .
+ex:FAIL_ShapeFactor a ex:ComplianceStatus .
+ex:FAIL_SpliceLength a ex:ComplianceStatus .
+ex:FAIL_SpliceRebar a ex:ComplianceStatus .

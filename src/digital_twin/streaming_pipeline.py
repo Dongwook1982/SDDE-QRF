@@ -4,7 +4,11 @@ SDDE-QRF — Layer 4: Real-Time Digital Twin Integration
 
 MQTT → Apache Kafka 3.6 → Apache Flink 1.18 → Semantic Alignment → GraphDB → Dashboard
 
-Measured performance (72-hour continuous test, n=26.7M events):
+This module is a Python Kafka consumer that reproduces the filtering and semantic
+alignment logic. The Flink job and broker security configuration used for the
+72-hour benchmark are not part of the public release.
+
+Performance reported in the paper (72-hour continuous test, n=26.7M events):
   - End-to-end latency: 225 ms mean (σ = 31 ms)
   - Peak throughput:    48,200 events/s
   - Packet loss:        0.003%
@@ -18,12 +22,25 @@ Usage:
 from __future__ import annotations
 import json
 import logging
+import math
+import statistics
 import threading
 import time
+from collections import deque
 from dataclasses import dataclass
 from typing import Callable, Optional
 
 logger = logging.getLogger(__name__)
+
+
+# Ontology property for each (sensor type, unit). A strain gauge reports strain,
+# so a stress unit such as MPa is rejected instead of being written to the graph.
+PROPERTY_BY_UNIT = {
+    ("strain", "microstrain"): "strainMicrostrain",
+    ("vibration", "m/s2"): "accelerationMPerS2",
+    ("vibration", "mm/s"): "vibrationVelocityMmPerS",
+    ("crack", "mm"): "crackWidthMm",
+}
 
 
 @dataclass
@@ -40,8 +57,9 @@ class SensorEvent:
 
 class OutlierFilter:
     """
-    Component-specific threshold-based outlier filter.
-    Applied by Apache Flink within a 500 ms tumbling window.
+    Component-specific threshold-based outlier filter, evaluated per event.
+    The 500 ms tumbling window is used for aggregation only; an anomaly decision
+    does not wait for the window to close.
 
     Thresholds (from paper §Methodology, Integration with Digital Twin):
       - Strain:    ±3σ from rolling 10-minute baseline
@@ -49,26 +67,44 @@ class OutlierFilter:
       - Crack:     > 0.3 mm increment per reading
     """
 
+    WINDOW_MS = 10 * 60 * 1000   # rolling baseline length
+    MIN_SAMPLES = 30             # no strain decision before this many samples
+
     def __init__(self) -> None:
-        self._baselines: dict[str, float] = {}
-        self._rms_baselines: dict[str, float] = {}
+        self._history: dict[str, deque] = {}
+        self._last: dict[str, float] = {}
+
+    def baseline(self, sensor_id: str) -> tuple[float, float]:
+        """(mean, standard deviation) of the rolling 10-minute history."""
+        values = [v for _, v in self._history.get(sensor_id, ())]
+        if len(values) < 2:
+            return (values[0] if values else 0.0), 0.0
+        mean = statistics.fmean(values)
+        return mean, math.sqrt(math.fsum((v - mean) ** 2 for v in values) / (len(values) - 1))
 
     def is_anomaly(self, event: SensorEvent) -> bool:
         sid = event.sensor_id
+        history = self._history.get(sid, ())
         if event.sensor_type == "strain":
-            baseline = self._baselines.get(sid, event.value)
-            sigma = abs(event.value - baseline)
-            return sigma > 3 * baseline * 0.01  # 3σ ≈ 1% of baseline
-        elif event.sensor_type == "vibration":
-            rms = self._rms_baselines.get(sid, event.value)
-            return event.value > 2.0 * rms
-        elif event.sensor_type == "crack":
-            prev = self._baselines.get(sid, event.value)
-            return (event.value - prev) > 0.3
+            if len(history) < self.MIN_SAMPLES:
+                return False
+            mean, sigma = self.baseline(sid)
+            return abs(event.value - mean) > 3 * sigma
+        if event.sensor_type == "vibration":
+            if not history:
+                return False
+            rms = (sum(v * v for _, v in history) / len(history)) ** 0.5
+            return abs(event.value) > 2.0 * rms
+        if event.sensor_type == "crack":
+            return event.value - self._last.get(sid, event.value) > 0.3
         return False
 
     def update_baseline(self, event: SensorEvent) -> None:
-        self._baselines[event.sensor_id] = event.value
+        history = self._history.setdefault(event.sensor_id, deque())
+        history.append((event.timestamp_ms, event.value))
+        while history and event.timestamp_ms - history[0][0] > self.WINDOW_MS:
+            history.popleft()
+        self._last[event.sensor_id] = event.value
 
 
 class SemanticAlignmentLayer:
@@ -80,7 +116,8 @@ class SemanticAlignmentLayer:
     Incremental re-validation scope: affected IfcElement + all elements within
     2 hop-distance along structural load path in the RDF graph.
     Mean subset size: 14.3 elements per anomaly event.
-    Mean re-validation time: 0.8 s (σ = 0.2 s).
+    Mean re-validation time: 0.8 s (σ = 0.2 s). Re-validation runs asynchronously
+    and is not part of the 225 ms sensor-to-dashboard streaming latency.
     """
 
     def __init__(
@@ -104,12 +141,14 @@ class SemanticAlignmentLayer:
         Returns:
             Turtle-encoded RDF triple string.
         """
-        prop = f"ex:{event.sensor_type}_{event.unit.replace('/', 'Per')}"
+        prop = PROPERTY_BY_UNIT.get((event.sensor_type, event.unit))
+        if prop is None:
+            raise ValueError(f"unit {event.unit!r} is not valid for sensor type {event.sensor_type!r}")
         return (
             f"@prefix ex: <https://dlenc.co.kr/bridge/ontology#> .\n"
             f"@prefix inst: <https://dlenc.co.kr/bridge/instance#> .\n"
             f"@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n"
-            f"inst:{ifc_guid} {prop} "
+            f"inst:{ifc_guid} ex:{prop} "
             f'"{event.value}"^^xsd:decimal ;\n'
             f'    ex:observationTimestamp "{event.timestamp_ms}"^^xsd:long .\n'
         )
@@ -150,7 +189,8 @@ class SensorStreamConsumer:
         if guid_lookup_path:
             import json
             with open(guid_lookup_path) as f:
-                self._guid_lookup = json.load(f)
+                data = json.load(f)
+                self._guid_lookup = data.get("sensors", data)
         self.filter = OutlierFilter()
         self.aligner = SemanticAlignmentLayer(self._guid_lookup, graphdb_url)
 

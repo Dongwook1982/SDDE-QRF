@@ -22,9 +22,11 @@ from pathlib import Path
 from typing import Any
 
 import pyshacl
-from rdflib import Graph
+from rdflib import Graph, Namespace
+from rdflib.namespace import RDF
 
 logger = logging.getLogger(__name__)
+SH = Namespace("http://www.w3.org/ns/shacl#")
 
 
 @dataclass
@@ -90,7 +92,7 @@ class ValidationReport:
             f"─── SDDE-QRF Validation Report ───────────────────────────",
             f"  Conforms:          {'YES ✅' if self.conforms else 'NO ❌'}",
             f"  Shapes executed:   {self.shape_count}",
-            f"  Entities checked:  {self.entity_count:,}",
+            f"  Triples checked:   {self.entity_count:,}",
             f"  Violations found:  {self.violation_count}",
             f"  Execution time:    {self.execution_time_s:.1f} s",
             f"  By category:       {cat}",
@@ -123,16 +125,18 @@ class SHACLValidator:
             return self._shapes_graph
 
         sg = Graph()
+        self._rule_ids: dict[str, str] = {}   # shape IRI -> rule id (LOAD_01, ...)
         shape_files = list(self.shapes_dir.rglob("*.ttl"))
         if not shape_files:
             raise FileNotFoundError(
                 f"No .ttl shape files found in {self.shapes_dir}"
             )
         for ttl in sorted(shape_files):
-            try:
-                sg.parse(str(ttl), format="turtle")
-            except Exception as e:
-                logger.warning(f"Could not parse {ttl}: {e}")
+            g = Graph().parse(str(ttl), format="turtle")  # a broken shape must fail loudly
+            rule_id = "_".join(ttl.stem.split("_")[:2])
+            for node in g.subjects(RDF.type, SH.NodeShape):
+                self._rule_ids[str(node)] = rule_id
+            sg += g
         logger.info(f"Loaded {len(shape_files)} shape files → {len(sg)} triples")
         self._shapes_graph = sg
         return sg
@@ -140,7 +144,7 @@ class SHACLValidator:
     def validate(
         self,
         data_graph_path: str | Path,
-        inference: str = "rdfs",
+        inference: str = "none",
     ) -> ValidationReport:
         """
         Validate a data graph against the SHACL shape library.
@@ -180,7 +184,7 @@ class SHACLValidator:
         )
         elapsed = time.perf_counter() - start
 
-        violations = self._parse_results(results_graph)
+        violations = self._parse_results(results_graph, shapes_graph)
 
         report = ValidationReport(
             conforms=conforms,
@@ -194,14 +198,31 @@ class SHACLValidator:
         logger.info(report.summary())
         return report
 
-    @staticmethod
-    def _parse_results(results_graph: Graph) -> list[ViolationRecord]:
-        """Parse PySHACL results graph into ViolationRecord list."""
-        SH = "http://www.w3.org/ns/shacl#"
+    def _parse_results(self, results: Graph, shapes: Graph) -> list[ViolationRecord]:
+        """Turn the PySHACL results graph into ViolationRecord objects.
+
+        (v1.0.0 shipped a stub here that always returned an empty list.)
+        sh:sourceShape is the property shape, usually a blank node, so the rule
+        id is resolved from the unique (focus class, path, message) of its owner.
+        """
+        owner = {}
+        for node in shapes.subjects(RDF.type, SH.NodeShape):
+            for prop in shapes.objects(node, SH.property):
+                key = (str(shapes.value(prop, SH.path)), str(shapes.value(prop, SH.message)))
+                owner[key] = self._rule_ids[str(node)]
         records = []
-        for result in results_graph.subjects(
-            predicate=results_graph.namespace_manager.expand_curie("rdf:type")
-            if False else None
-        ):
-            pass  # Simplified — see full implementation in docs/api_reference.md
+        for r in results.subjects(RDF.type, SH.ValidationResult):
+            path = str(results.value(r, SH.resultPath))
+            message = str(results.value(r, SH.resultMessage))
+            value = results.value(r, SH.value)
+            records.append(ViolationRecord(
+                shape_name=owner.get((path, message), "UNKNOWN"),
+                focus_node=str(results.value(r, SH.focusNode)),
+                result_path=path,
+                message=message,
+                severity=str(results.value(r, SH.resultSeverity)),
+                source_constraint=str(results.value(r, SH.sourceConstraintComponent)),
+                value=None if value is None else str(value),
+            ))
+        records.sort(key=lambda v: (v.shape_name, v.focus_node, v.source_constraint))
         return records

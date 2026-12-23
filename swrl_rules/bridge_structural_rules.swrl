@@ -1,6 +1,15 @@
 # SDDE-QRF SWRL Rule Library
 # 22 SWRL rules for bridge structural compliance
-# Executed by Apache Jena built-in SWRL reasoner
+# Evaluated by src/compliance/swrl_engine.py (Python, no external reasoner needed)
+#
+# RELEASE NOTE (v1.1.0)
+#   S01-S06: rule logic unchanged from v1.0.0 (S04 property names now follow the
+#   lowerCamelCase convention of the ontology).
+#   S07-S22: v1.0.0 listed these by title only. They are written out here in
+#   executable form as "provided vs. required" or "demand vs. limit" checks. The
+#   required or limit value is read from the model as a precomputed property, so
+#   no code threshold is hard-coded. STATUS: PENDING EXPERT VERIFICATION.
+#
 # Source standards: KDS 24 14 21, AASHTO LRFD 9th ed., Eurocode 2
 
 Prefix(ex:=<https://dlenc.co.kr/bridge/ontology#>)
@@ -36,8 +45,8 @@ swrlb:greaterThan(?r, 0.08)
 
 # ─── RULE S04: Prestress Jacking Force Limit (KDS 24 14 21 §5.6.1) ─────────
 IfcTendon(?t) ^
-ex:jacking_stress(?t, ?js) ^
-ex:prestress_ultimate(?t, ?fpu) ^
+ex:jackingStress(?t, ?js) ^
+ex:prestressUltimate(?t, ?fpu) ^
 swrlb:multiply(?limit, ?fpu, 0.80) ^
 swrlb:greaterThan(?js, ?limit)
 -> ex:complianceFlag(?t, ex:FAIL_PrestressJacking)
@@ -62,20 +71,136 @@ swrlb:lessThan(?avs, ?minAvs)
 -> ex:complianceFlag(?b, ex:FAIL_MinShearReinf)
    ex:violationMessage(?b, "Shear reinforcement below minimum Av/s = 0.083*sqrt(f'c) (AASHTO LRFD §5.8.2.5)")
 
-# ─── RULE S07–S22 (additional rules — abbreviated for readability) ──────────
-# S07: Development length of rebar (KDS 24 14 21 §5.9)
-# S08: Splice length requirements (AASHTO LRFD §5.11.5)
-# S09: Crack width check (Eurocode 2 §7.3.1)
-# S10: Fatigue stress range for steel (AASHTO LRFD §6.6.1)
-# S11: Seismic confinement steel ratio (KDS 24 14 21 §5.12)
-# S12: Minimum deck cantilever thickness (KDS 24 14 21 §4.5.3)
-# S13: Bearing pad shape factor (AASHTO LRFD §14.7.5)
-# S14: Abutment foundation eccentricity (KDS 24 14 21 §6.2)
-# S15: Pile group spacing (KDS 24 14 21 §6.4)
-# S16: Drilled shaft diameter (KDS 24 14 21 §6.5)
-# S17: Guardrail post spacing (KDS 24 14 21 §7.2)
-# S18: Expansion joint allowance per thermal coefficient (KDS 24 14 21 §4.8)
-# S19: Minimum longitudinal rebar at splices (AASHTO LRFD §5.11.5.2)
-# S20: Prestress loss estimate (KDS 24 14 21 §5.6.4)
-# S21: Live load distribution factor check (AASHTO LRFD §4.6.2)
-# S22: Camber value feasibility (KDS 24 14 21 §5.6.6)
+# ─── RULE S07: Development length of rebar (KDS 24 14 21 §5.9) ───
+IfcElement(?x) ^
+ex:developmentLengthProvided(?x, ?a) ^
+ex:developmentLengthRequired(?x, ?b) ^
+swrlb:lessThan(?a, ?b)
+-> ex:complianceFlag(?x, ex:FAIL_DevelopmentLength)
+   ex:violationMessage(?x, "Provided development length is less than the required length")
+
+# ─── RULE S08: Splice length requirements (AASHTO LRFD §5.11.5) ───
+IfcElement(?x) ^
+ex:spliceLengthProvided(?x, ?a) ^
+ex:spliceLengthRequired(?x, ?b) ^
+swrlb:lessThan(?a, ?b)
+-> ex:complianceFlag(?x, ex:FAIL_SpliceLength)
+   ex:violationMessage(?x, "Provided splice length is less than the required length")
+
+# ─── RULE S09: Crack width check (Eurocode 2 §7.3.1) ───
+IfcElement(?x) ^
+ex:calculatedCrackWidth(?x, ?a) ^
+ex:crackWidthLimit(?x, ?b) ^
+swrlb:greaterThan(?a, ?b)
+-> ex:complianceFlag(?x, ex:FAIL_CrackWidth)
+   ex:violationMessage(?x, "Calculated crack width exceeds the exposure-class limit")
+
+# ─── RULE S10: Fatigue stress range for steel (AASHTO LRFD §6.6.1) ───
+IfcElement(?x) ^
+ex:fatigueStressRange(?x, ?a) ^
+ex:fatigueResistance(?x, ?b) ^
+swrlb:greaterThan(?a, ?b)
+-> ex:complianceFlag(?x, ex:FAIL_Fatigue)
+   ex:violationMessage(?x, "Fatigue stress range exceeds the nominal fatigue resistance")
+
+# ─── RULE S11: Seismic confinement steel ratio (KDS 24 14 21 §5.12) ───
+IfcColumn(?x) ^
+ex:confinementRatioProvided(?x, ?a) ^
+ex:confinementRatioRequired(?x, ?b) ^
+swrlb:lessThan(?a, ?b)
+-> ex:complianceFlag(?x, ex:FAIL_SeismicConfinement)
+   ex:violationMessage(?x, "Provided confinement steel ratio is less than the required ratio")
+
+# ─── RULE S12: Minimum deck cantilever thickness (KDS 24 14 21 §4.5.3) ───
+IfcSlab(?x) ^
+ex:cantileverThickness(?x, ?a) ^
+ex:cantileverThicknessRequired(?x, ?b) ^
+swrlb:lessThan(?a, ?b)
+-> ex:complianceFlag(?x, ex:FAIL_CantileverThickness)
+   ex:violationMessage(?x, "Deck cantilever thickness is less than the required thickness")
+
+# ─── RULE S13: Bearing pad shape factor (AASHTO LRFD §14.7.5) ───
+IfcBuildingElementProxy(?x) ^
+ex:bearingShapeFactor(?x, ?a) ^
+ex:bearingShapeFactorRequired(?x, ?b) ^
+swrlb:lessThan(?a, ?b)
+-> ex:complianceFlag(?x, ex:FAIL_ShapeFactor)
+   ex:violationMessage(?x, "Bearing pad shape factor is less than the required value")
+
+# ─── RULE S14: Abutment foundation eccentricity (KDS 24 14 21 §6.2) ───
+IfcWall(?x) ^
+ex:foundationEccentricity(?x, ?a) ^
+ex:foundationEccentricityLimit(?x, ?b) ^
+swrlb:greaterThan(?a, ?b)
+-> ex:complianceFlag(?x, ex:FAIL_Eccentricity)
+   ex:violationMessage(?x, "Foundation eccentricity exceeds the limit")
+
+# ─── RULE S15: Pile group spacing (KDS 24 14 21 §6.4) ───
+IfcPile(?x) ^
+ex:pileSpacing(?x, ?a) ^
+ex:pileDiameter(?x, ?d) ^
+ex:pileSpacingRatioRequired(?x, ?k) ^
+swrlb:multiply(?b, ?k, ?d) ^
+swrlb:lessThan(?a, ?b)
+-> ex:complianceFlag(?x, ex:FAIL_PileSpacing)
+   ex:violationMessage(?x, "Pile spacing is less than the required multiple of the pile diameter")
+
+# ─── RULE S16: Drilled shaft diameter (KDS 24 14 21 §6.5) ───
+IfcPile(?x) ^
+ex:shaftDiameter(?x, ?a) ^
+ex:shaftDiameterRequired(?x, ?b) ^
+swrlb:lessThan(?a, ?b)
+-> ex:complianceFlag(?x, ex:FAIL_ShaftDiameter)
+   ex:violationMessage(?x, "Drilled shaft diameter is less than the required diameter")
+
+# ─── RULE S17: Guardrail post spacing (KDS 24 14 21 §7.2) ───
+IfcMember(?x) ^
+ex:postSpacing(?x, ?a) ^
+ex:postSpacingLimit(?x, ?b) ^
+swrlb:greaterThan(?a, ?b)
+-> ex:complianceFlag(?x, ex:FAIL_PostSpacing)
+   ex:violationMessage(?x, "Guardrail post spacing exceeds the limit")
+
+# ─── RULE S18: Expansion joint allowance per thermal coefficient (KDS 24 14 21 §4.8) ───
+IfcBuildingElementProxy(?x) ^
+ex:jointMovementCapacity(?x, ?a) ^
+ex:thermalCoefficient(?x, ?alpha) ^
+ex:temperatureRange(?x, ?dt) ^
+ex:expansionLength(?x, ?len) ^
+swrlb:multiply(?b, ?alpha, ?dt, ?len) ^
+swrlb:lessThan(?a, ?b)
+-> ex:complianceFlag(?x, ex:FAIL_JointMovement)
+   ex:violationMessage(?x, "Joint movement capacity is less than the thermal movement demand")
+
+# ─── RULE S19: Minimum longitudinal rebar at splices (AASHTO LRFD §5.11.5.2) ───
+IfcElement(?x) ^
+ex:spliceRebarRatio(?x, ?a) ^
+ex:spliceRebarRatioRequired(?x, ?b) ^
+swrlb:lessThan(?a, ?b)
+-> ex:complianceFlag(?x, ex:FAIL_SpliceRebar)
+   ex:violationMessage(?x, "Longitudinal reinforcement at the splice is less than the required ratio")
+
+# ─── RULE S20: Prestress loss estimate (KDS 24 14 21 §5.6.4) ───
+IfcBeam(?x) ^
+ex:estimatedPrestressLoss(?x, ?a) ^
+ex:designPrestressLoss(?x, ?b) ^
+swrlb:greaterThan(?a, ?b)
+-> ex:complianceFlag(?x, ex:FAIL_PrestressLoss)
+   ex:violationMessage(?x, "Estimated prestress loss exceeds the loss assumed in design")
+
+# ─── RULE S21: Live load distribution factor check (AASHTO LRFD §4.6.2) ───
+IfcBeam(?x) ^
+ex:distributionFactorUsed(?x, ?a) ^
+ex:distributionFactorRequired(?x, ?b) ^
+swrlb:lessThan(?a, ?b)
+-> ex:complianceFlag(?x, ex:FAIL_DistributionFactor)
+   ex:violationMessage(?x, "Live load distribution factor used in design is less than the required factor")
+
+# ─── RULE S22: Camber value feasibility (KDS 24 14 21 §5.6.6) ───
+IfcBeam(?x) ^
+ex:predictedCamber(?x, ?a) ^
+ex:camberLimit(?x, ?b) ^
+swrlb:greaterThan(?a, ?b)
+-> ex:complianceFlag(?x, ex:FAIL_Camber)
+   ex:violationMessage(?x, "Predicted camber exceeds the limit")
+

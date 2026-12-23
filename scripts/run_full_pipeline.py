@@ -111,7 +111,7 @@ def _write_default_config(path: Path) -> None:
         "compliance_checking": {
             "shapes_dir": "shacl_library/",
             "report_output": "results/validation_report.jsonld",
-            "inference": "rdfs",
+            "inference": "none",
         },
         "digital_twin": {
             "enabled": False,

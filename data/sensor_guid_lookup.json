@@ -1,0 +1,11 @@
+{
+ "note": "Lookup for the five sensors of sample_shm_data.csv and the demonstration sensor of examples/replay. The table for the monitored bridge is not public.",
+ "sensors": {
+  "STR-P1-A": "3SiAR0qv8HuO00025COL01",
+  "STR-P1-B": "3SiAR0qv8HuO00025COL02",
+  "VIB-G1": "3SiAR0qv8HuO00025BM001",
+  "CRK-D1": "3SiAR0qv8HuO00025SLB01",
+  "SCA-PLC1": "3SiAR0qv8HuO00025AUT01",
+  "DEMO-STR-01": "3SiAR0qv8HuO00025COL01"
+ }
+}

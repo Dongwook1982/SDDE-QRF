@@ -6,19 +6,23 @@ This library contains **134 SHACL shapes** encoding infrastructure compliance co
 from Korean Design Standards (KDS), AASHTO LRFD, and Eurocode 2.
 
 Expert verification: **Cohen's κ = 0.84** (5 domain experts, 3-stage review process)  
-Reference model testing: **0 false negatives** on 47 known violations; **8.2% FP rate** (12/134 shapes)
+Development test reported in the paper: 47 of 47 known violations detected; 12 of 134 shapes (9.0%) flagged spuriously
+Release v1.1.0 test (`scripts/run_reference_tests.py`): 47 of 47 seeded violations detected, 0 spurious
 
 ## Category Distribution
 
-| Category | Shapes | Primary Standards |
-|---|---|---|
-| `geometric/` | 27 | KDS 24 14 21 §4 |
-| `material/` | 31 | KDS 24 14 21 §5.4; AASHTO LRFD §5.4 |
-| `fire_resistance/` | 18 | KDS 24 10 11 §7 |
-| `load_capacity/` | 28 | KDS 24 14 21 §5.3; AASHTO LRFD §5.6 |
-| `ifc_completeness/` | 19 | buildingSMART IDM; IFC 4.3 schema |
-| `cobie_handover/` | 11 | COBie 2.4 |
-| **Total** | **134** | |
+| Category | Shapes | Threshold / existence | Primary Standards |
+|---|---|---|---|
+| `geometric/` | 27 | 27 / 0 | KDS 24 14 21 §4 |
+| `material/` | 31 | 28 / 3 | KDS 24 14 21 §5.4; AASHTO LRFD §5.4 |
+| `fire_resistance/` | 18 | 16 / 2 | KDS 24 10 11 §7 |
+| `load_capacity/` | 28 | 27 / 1 | KDS 24 14 21 §5.3; AASHTO LRFD §5.6 |
+| `ifc_completeness/` | 19 | 0 / 19 | buildingSMART IDM; IFC 4.3 schema |
+| `cobie_handover/` | 11 | 0 / 11 | COBie 2.4 |
+| **Total** | **134** | **98 / 36** | |
+
+The current library contains no cross-object or cross-document shapes. The COBie shapes test that an
+attribute exists; they do not resolve COBie sheet keys against IFC GlobalIds.
 
 ## Usage
 

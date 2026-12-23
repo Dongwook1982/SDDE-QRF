@@ -1,3 +1,5 @@
+# DEVELOPMENT stack. Kafka runs in PLAINTEXT and MQTT without certificates here.
+# This is not the secured configuration used for the latency benchmark in the paper.
 version: "3.9"
 
 services:
@@ -84,19 +86,6 @@ services:
       - GRAPHDB_URL=http://graphdb:7200
       - KAFKA_BOOTSTRAP=kafka:9092
       - MQTT_HOST=mosquitto
-    ports:
-      - "8000:8000"   # FastAPI REST endpoint
-
-  # FastAPI REST endpoint
-  api:
-    build:
-      context: .
-      dockerfile: Dockerfile.api
-    container_name: sdde_api
-    depends_on:
-      - sdde_app
-    ports:
-      - "8080:8000"
 
 volumes:
   fuseki_data:

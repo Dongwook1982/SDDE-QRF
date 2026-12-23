@@ -1,31 +1,23 @@
-# Reference IFC Models
+# Reference IFC models
 
-Five reference IFC 4.3 models used for SHACL rule library verification.
-Each model contains **pre-defined known violations** for testing rule correctness.
+Synthetic IFC 4.3 models for regression testing, written by `scripts/generate_reference_models.py`.
+`seeded_violations.json` lists every seeded violation with its rule id and element GlobalId.
 
-## Summary
+| Model | Seeded | Content |
+|---|---|---|
+| `ref_model_01_geometric_violations.ifc` | 9 | GEO_01 to GEO_09 |
+| `ref_model_02_material_violations.ifc` | 10 | MAT_01-07, 09, 16, 20 |
+| `ref_model_03_mixed_violations.ifc` | 10 | six load capacity, four fire resistance |
+| `ref_model_04_mixed_violations.ifc` | 9 | five IFC completeness, four COBie |
+| `ref_model_05_mixed_violations.ifc` | 9 | five SHACL (GEO, MAT, LOAD, COMP, COBIE), four SWRL-only (S02, S04, S05, S06) |
+| **Total** | **47** | 43 SHACL, 4 SWRL-only |
 
-| Model | Category focus | Known violations | Description |
-|---|---|---|---|
-| `ref_model_01_geometric_violations.ifc` | Geometric (GEO-01 to GEO-09) | 9 | Insufficient cover, dimensions below minimum |
-| `ref_model_02_material_violations.ifc` | Material (MAT-01 to MAT-07) | 10 | Sub-standard concrete grade, rebar strength |
-| `ref_model_03_mixed_violations.ifc` | Load capacity + fire resistance | 10 | Load below minimum, fire rating insufficient |
-| `ref_model_04_mixed_violations.ifc` | IFC completeness + COBie | 9 | Missing attributes, absent GUID, COBie gaps |
-| `ref_model_05_mixed_violations.ifc` | Cross-category | 9 | Mixed violations spanning all six categories |
-| **Total** | | **47** | |
-
-## Validation Results
-
-PySHACL 0.23 tested against these models:
-- **False positives**: 12 of 134 shapes flagged spuriously (FP rate = 8.2%)
-- **False negatives**: 0 (all 47 known violations were detected)
-- **Behavior**: Conservative — over-detection preference is intentional for safety-critical infrastructure
-
-## Usage
+Regenerate and score:
 
 ```bash
-python scripts/run_validation.py \
-    --ifc data/reference_models/ref_model_01_geometric_violations.ifc \
-    --shapes shacl_library/ \
-    --output results/ref_01_report.jsonld
+python scripts/generate_reference_models.py
+python scripts/run_reference_tests.py
 ```
+
+The compliant baseline is derived from the shape library, so zero spurious results are expected here.
+The test shows that the pipeline and the rules work. It does not estimate accuracy on real models.

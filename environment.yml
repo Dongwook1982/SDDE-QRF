@@ -15,7 +15,7 @@ dependencies:
   - fiona=1.9.5
   - matplotlib=3.8.3
   - pip:
-    - ifcopenshell==0.7.0
+    - ifcopenshell>=0.7.0  # paper: 0.7.0; v1.1.0 tests were run with 0.9.0
     - rdflib==6.3.2
     - pyshacl==0.23.0
     - spacy==3.7.4

@@ -1,0 +1,427 @@
+[
+ {
+  "model": "ref_model_01_geometric_violations",
+  "rule": "GEO_01",
+  "global_id": "14hDVhBlTT7PDXDAX9qOiJ",
+  "ifc_class": "IfcColumn",
+  "property": "concreteCoverDepth",
+  "equivalent_rules": [],
+  "seeded": 40
+ },
+ {
+  "model": "ref_model_01_geometric_violations",
+  "rule": "GEO_02",
+  "global_id": "1vp7ScrRHJdhPsOQ65SkkM",
+  "ifc_class": "IfcColumn",
+  "property": "crossSectionWidth",
+  "equivalent_rules": [],
+  "seeded": 300
+ },
+ {
+  "model": "ref_model_01_geometric_violations",
+  "rule": "GEO_03",
+  "global_id": "3ma2vOlrnIiOr_I7U0qC2n",
+  "ifc_class": "IfcBeam",
+  "property": "effectiveDepth",
+  "equivalent_rules": [],
+  "seeded": 1100
+ },
+ {
+  "model": "ref_model_01_geometric_violations",
+  "rule": "GEO_04",
+  "global_id": "2VfLLcc2HOWfAwU3R6qr2m",
+  "ifc_class": "IfcSlab",
+  "property": "slabThickness",
+  "equivalent_rules": [],
+  "seeded": 150
+ },
+ {
+  "model": "ref_model_01_geometric_violations",
+  "rule": "GEO_05",
+  "global_id": "23TD0yH8XLOAPTtVWSLFR7",
+  "ifc_class": "IfcMember",
+  "property": "stirrupSpacing",
+  "equivalent_rules": [],
+  "seeded": 350
+ },
+ {
+  "model": "ref_model_01_geometric_violations",
+  "rule": "GEO_06",
+  "global_id": "03Ag61MJzLXhot0YU$r_SH",
+  "ifc_class": "IfcBuildingElementProxy",
+  "property": "jointGap",
+  "equivalent_rules": [],
+  "seeded": 60
+ },
+ {
+  "model": "ref_model_01_geometric_violations",
+  "rule": "GEO_07",
+  "global_id": "3oeenJc5nGgetZ$zdFDHkY",
+  "ifc_class": "IfcBeam",
+  "property": "pierCapWidth",
+  "equivalent_rules": [],
+  "seeded": 700
+ },
+ {
+  "model": "ref_model_01_geometric_violations",
+  "rule": "GEO_08",
+  "global_id": "3NXdO0k_vJcfPGettuWu2G",
+  "ifc_class": "IfcBuildingElementProxy",
+  "property": "bearingPadArea",
+  "equivalent_rules": [],
+  "seeded": 40000
+ },
+ {
+  "model": "ref_model_01_geometric_violations",
+  "rule": "GEO_09",
+  "global_id": "1WfFSur4TNLeKUwQzhPUUR",
+  "ifc_class": "IfcWall",
+  "property": "abutmentWidth",
+  "equivalent_rules": [],
+  "seeded": 900
+ },
+ {
+  "model": "ref_model_02_material_violations",
+  "rule": "MAT_01",
+  "global_id": "1CLuecizfGmwA12d7MDsIh",
+  "ifc_class": "IfcColumn",
+  "property": "concreteGrade",
+  "equivalent_rules": [],
+  "seeded": 24
+ },
+ {
+  "model": "ref_model_02_material_violations",
+  "rule": "MAT_02",
+  "global_id": "3F1Nr_4ibG3hvCGZxv7lGt",
+  "ifc_class": "IfcMember",
+  "property": "concreteGrade",
+  "equivalent_rules": [],
+  "seeded": 24
+ },
+ {
+  "model": "ref_model_02_material_violations",
+  "rule": "MAT_03",
+  "global_id": "3q1RkUq$9K68x13lEx5LKi",
+  "ifc_class": "IfcSlab",
+  "property": "concreteGrade",
+  "equivalent_rules": [
+   "S01"
+  ],
+  "seeded": 25
+ },
+ {
+  "model": "ref_model_02_material_violations",
+  "rule": "MAT_04",
+  "global_id": "2Qql6fl2XKjBOX8je3sKdS",
+  "ifc_class": "IfcColumn",
+  "property": "rebarYieldStrength",
+  "equivalent_rules": [],
+  "seeded": 300
+ },
+ {
+  "model": "ref_model_02_material_violations",
+  "rule": "MAT_05",
+  "global_id": "1RC72YWUjNtAnF3oIWRXSF",
+  "ifc_class": "IfcBeam",
+  "property": "prestressTensileStrength",
+  "equivalent_rules": [],
+  "seeded": 1700
+ },
+ {
+  "model": "ref_model_02_material_violations",
+  "rule": "MAT_06",
+  "global_id": "3Bpnbf2TzJGfcx1c5HSIAF",
+  "ifc_class": "IfcBuildingElementProxy",
+  "property": "elastomericModulus",
+  "equivalent_rules": [],
+  "seeded": 0.8
+ },
+ {
+  "model": "ref_model_02_material_violations",
+  "rule": "MAT_07",
+  "global_id": "1FbK4FY0HLPwETPzJty5_e",
+  "ifc_class": "IfcCovering",
+  "property": "waterproofingThickness",
+  "equivalent_rules": [],
+  "seeded": 3
+ },
+ {
+  "model": "ref_model_02_material_violations",
+  "rule": "MAT_09",
+  "global_id": "2h9ZT$fxrH4O9Phe1oyfFw",
+  "ifc_class": "IfcColumn",
+  "property": "rebarElongation",
+  "equivalent_rules": [],
+  "seeded": 8
+ },
+ {
+  "model": "ref_model_02_material_violations",
+  "rule": "MAT_16",
+  "global_id": "0ia$hWyTPTBvg9YIFayKHb",
+  "ifc_class": "IfcSlab",
+  "property": "waterCementRatio",
+  "equivalent_rules": [],
+  "seeded": 0.5
+ },
+ {
+  "model": "ref_model_02_material_violations",
+  "rule": "MAT_20",
+  "global_id": "2dyG2GN01I3fFUr9ySXJHU",
+  "ifc_class": "IfcBeam",
+  "property": "initialPrestressLoss",
+  "equivalent_rules": [],
+  "seeded": 18
+ },
+ {
+  "model": "ref_model_03_mixed_violations",
+  "rule": "LOAD_01",
+  "global_id": "3SiAR0qv8HuO00025COL01",
+  "ifc_class": "IfcColumn",
+  "property": "loadCapacity",
+  "equivalent_rules": [],
+  "seeded": 487
+ },
+ {
+  "model": "ref_model_03_mixed_violations",
+  "rule": "LOAD_02",
+  "global_id": "3xyq1YzPvMTuiyMQKm5dHT",
+  "ifc_class": "IfcBeam",
+  "property": "flexuralCapacity",
+  "equivalent_rules": [],
+  "seeded": 1800
+ },
+ {
+  "model": "ref_model_03_mixed_violations",
+  "rule": "LOAD_03",
+  "global_id": "0KloqrDlLMT8MHxP0ZSwcN",
+  "ifc_class": "IfcSlab",
+  "property": "shearCapacity",
+  "equivalent_rules": [],
+  "seeded": 250
+ },
+ {
+  "model": "ref_model_03_mixed_violations",
+  "rule": "LOAD_05",
+  "global_id": "059oAgwd9MghevrRC3o5YP",
+  "ifc_class": "IfcWall",
+  "property": "bearingCapacity",
+  "equivalent_rules": [],
+  "seeded": 120
+ },
+ {
+  "model": "ref_model_03_mixed_violations",
+  "rule": "LOAD_06",
+  "global_id": "020aQ12KrVXPiHQZlvHYD1",
+  "ifc_class": "IfcBuildingElementProxy",
+  "property": "verticalLoadCapacity",
+  "equivalent_rules": [],
+  "seeded": 900
+ },
+ {
+  "model": "ref_model_03_mixed_violations",
+  "rule": "LOAD_07",
+  "global_id": "165IdPzfvGARphdkXffrQK",
+  "ifc_class": "IfcBeam",
+  "property": "deflectionRatio",
+  "equivalent_rules": [],
+  "seeded": 0.003
+ },
+ {
+  "model": "ref_model_03_mixed_violations",
+  "rule": "FIRE_01",
+  "global_id": "1JgXwq3bLO4egmTLB_yl2b",
+  "ifc_class": "IfcColumn",
+  "property": "fireRating",
+  "equivalent_rules": [],
+  "seeded": 90
+ },
+ {
+  "model": "ref_model_03_mixed_violations",
+  "rule": "FIRE_04",
+  "global_id": "39Gs5voD1UjRoEXYO8Hj9H",
+  "ifc_class": "IfcMember",
+  "property": "fireRating",
+  "equivalent_rules": [],
+  "seeded": 90
+ },
+ {
+  "model": "ref_model_03_mixed_violations",
+  "rule": "FIRE_11",
+  "global_id": "0cSLUlMzbOov40H03ikAtE",
+  "ifc_class": "IfcMember",
+  "property": "fireProtectionThickness",
+  "equivalent_rules": [],
+  "seeded": 15
+ },
+ {
+  "model": "ref_model_03_mixed_violations",
+  "rule": "FIRE_12",
+  "global_id": "1WbIkDSBHQORxLKeONgCUS",
+  "ifc_class": "IfcWall",
+  "property": "fireRating",
+  "equivalent_rules": [],
+  "seeded": 90
+ },
+ {
+  "model": "ref_model_04_mixed_violations",
+  "rule": "COMP_03",
+  "global_id": "343MJk0lPV3P5GFd_1pzNh",
+  "ifc_class": "IfcSlab",
+  "property": "nominalThickness",
+  "equivalent_rules": [],
+  "seeded": "removed"
+ },
+ {
+  "model": "ref_model_04_mixed_violations",
+  "rule": "COMP_05",
+  "global_id": "3ZmJn00rjKKBTYrW_r0nQa",
+  "ifc_class": "IfcBeam",
+  "property": "Name",
+  "equivalent_rules": [],
+  "seeded": "removed"
+ },
+ {
+  "model": "ref_model_04_mixed_violations",
+  "rule": "COMP_12",
+  "global_id": "0PLhyvMzDPqeRzmnW3$k9E",
+  "ifc_class": "IfcColumn",
+  "property": "description",
+  "equivalent_rules": [],
+  "seeded": "removed"
+ },
+ {
+  "model": "ref_model_04_mixed_violations",
+  "rule": "COMP_15",
+  "global_id": "1rI1hgAOjKtfehZFhFR1Zn",
+  "ifc_class": "IfcColumn",
+  "property": "loadBearing",
+  "equivalent_rules": [],
+  "seeded": "removed"
+ },
+ {
+  "model": "ref_model_04_mixed_violations",
+  "rule": "COMP_18",
+  "global_id": "1bP0YUYe1KQB3KnLan$5IK",
+  "ifc_class": "IfcBeam",
+  "property": "grossVolume",
+  "equivalent_rules": [],
+  "seeded": "removed"
+ },
+ {
+  "model": "ref_model_04_mixed_violations",
+  "rule": "COBIE_01",
+  "global_id": "15UJYK9H9SHxT68IvtPcvX",
+  "ifc_class": "IfcColumn",
+  "property": "cobieComponentType",
+  "equivalent_rules": [],
+  "seeded": "removed"
+ },
+ {
+  "model": "ref_model_04_mixed_violations",
+  "rule": "COBIE_03",
+  "global_id": "3jMYkq2hrJYe34IHzqQWdA",
+  "ifc_class": "IfcBuildingElementProxy",
+  "property": "cobieManufacturer",
+  "equivalent_rules": [],
+  "seeded": "removed"
+ },
+ {
+  "model": "ref_model_04_mixed_violations",
+  "rule": "COBIE_04",
+  "global_id": "3dUTBrMuPQ$vuJ2FjQ5Vuy",
+  "ifc_class": "IfcTypeObject",
+  "property": "cobieWarrantyDuration",
+  "equivalent_rules": [],
+  "seeded": "removed"
+ },
+ {
+  "model": "ref_model_04_mixed_violations",
+  "rule": "COBIE_11",
+  "global_id": "0efNp0UbrKLx9pjtz7SvRF",
+  "ifc_class": "IfcSlab",
+  "property": "cobieInstallationDate",
+  "equivalent_rules": [],
+  "seeded": "removed"
+ },
+ {
+  "model": "ref_model_05_mixed_violations",
+  "rule": "GEO_12",
+  "global_id": "17VzmzMxPKNhVsJsN2uyU0",
+  "ifc_class": "IfcWall",
+  "property": "wallThickness",
+  "equivalent_rules": [],
+  "seeded": 250
+ },
+ {
+  "model": "ref_model_05_mixed_violations",
+  "rule": "MAT_11",
+  "global_id": "2G6iOoGtPTgvWUly9qG1rw",
+  "ifc_class": "IfcBeam",
+  "property": "groutCompressiveStrength",
+  "equivalent_rules": [],
+  "seeded": 25
+ },
+ {
+  "model": "ref_model_05_mixed_violations",
+  "rule": "LOAD_18",
+  "global_id": "3POqIXr2DUgvr7GmaFslRe",
+  "ifc_class": "IfcWall",
+  "property": "overturningFoS",
+  "equivalent_rules": [],
+  "seeded": 1.8
+ },
+ {
+  "model": "ref_model_05_mixed_violations",
+  "rule": "COMP_10",
+  "global_id": "1VC9YP7kzPoR91MPY9DSCA",
+  "ifc_class": "IfcMember",
+  "property": "materialConstituentSet",
+  "equivalent_rules": [],
+  "seeded": "removed"
+ },
+ {
+  "model": "ref_model_05_mixed_violations",
+  "rule": "COBIE_06",
+  "global_id": "2vAFRdTzXOAv7qyNtmwuZi",
+  "ifc_class": "IfcBuildingElementProxy",
+  "property": "cobieSerialNumber",
+  "equivalent_rules": [],
+  "seeded": "removed"
+ },
+ {
+  "model": "ref_model_05_mixed_violations",
+  "rule": "S02",
+  "global_id": "0p$Djz0GDNugITl2JVkzm_",
+  "ifc_class": "IfcColumn",
+  "property": "reinforcementRatio",
+  "equivalent_rules": [],
+  "seeded": 0.0015
+ },
+ {
+  "model": "ref_model_05_mixed_violations",
+  "rule": "S04",
+  "global_id": "2TDMtFhgzNsuI7tFaQaWdz",
+  "ifc_class": "IfcTendon",
+  "property": "jackingStress",
+  "equivalent_rules": [],
+  "seeded": 1560
+ },
+ {
+  "model": "ref_model_05_mixed_violations",
+  "rule": "S05",
+  "global_id": "0CmCcUF2LJuuKGPwK22RXJ",
+  "ifc_class": "IfcColumn",
+  "property": "effectiveLength",
+  "equivalent_rules": [],
+  "seeded": 9000
+ },
+ {
+  "model": "ref_model_05_mixed_violations",
+  "rule": "S06",
+  "global_id": "0OJYRCMCbNRP3BtL8wVogB",
+  "ifc_class": "IfcBeam",
+  "property": "shearReinfRatio",
+  "equivalent_rules": [],
+  "seeded": 0.3
+ }
+]

@@ -25,7 +25,7 @@ def main() -> int:
     parser.add_argument("--shapes",  default="shacl_library/", help="SHACL shapes directory")
     parser.add_argument("--ontology",default="ontology/bridge_ontology.ttl")
     parser.add_argument("--output",  default="results/validation_report.jsonld")
-    parser.add_argument("--inference", default="rdfs", choices=["none","rdfs","owlrl"])
+    parser.add_argument("--inference", default="none", choices=["none","rdfs","owlrl"])
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args()
 

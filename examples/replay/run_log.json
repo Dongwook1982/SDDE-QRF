@@ -1,0 +1,112 @@
+{
+ "started_utc": "2026-12-22T01:18:55.915+00:00",
+ "steps": [
+  {
+   "step": "per-event filter",
+   "duration_ms": 2189.9,
+   "samples": 6001,
+   "flagged": 22,
+   "baseline_evaluated": 5970,
+   "baseline_flagged": 21,
+   "baseline_flag_rate_pct": 0.35,
+   "baseline_flag_times_ms": [
+    4100,
+    4300,
+    4400,
+    13100,
+    35100,
+    41400,
+    41500,
+    41700,
+    41800,
+    131700,
+    131800,
+    173200,
+    313100,
+    392900,
+    393000,
+    393100,
+    448500,
+    448600,
+    448700,
+    448900,
+    589700
+   ]
+  },
+  {
+   "step": "sensor-to-IFC lookup",
+   "duration_ms": 0.4,
+   "sensor_id": "DEMO-STR-01",
+   "ifc_guid": "3SiAR0qv8HuO00025COL01"
+  },
+  {
+   "step": "IFC model to RDF",
+   "duration_ms": 308.3,
+   "triples": 1169
+  },
+  {
+   "step": "RDF assertion",
+   "duration_ms": 20.1,
+   "property": "ex:strainMicrostrain",
+   "value": [
+    "180.0"
+   ],
+   "triples": 1171
+  },
+  {
+   "step": "SHACL validation (full reference model, results for the affected column)",
+   "duration_ms": 242.9,
+   "violations": [
+    {
+     "shape": "LOAD_01",
+     "value": "487.0",
+     "message": "Column axial load capacity must be ≥ 500 kN (KDS 24 14 21 §5.3.2). Expressway bridge piers."
+    }
+   ]
+  },
+  {
+   "step": "alert rule",
+   "duration_ms": 0.0,
+   "cases": [
+    {
+     "before": 78.4,
+     "after": 69.3,
+     "threshold": 70.0,
+     "alert": true
+    },
+    {
+     "before": 78.4,
+     "after": 71.9,
+     "threshold": 70.0,
+     "alert": false
+    }
+   ]
+  }
+ ],
+ "event": {
+  "t_relative_ms": 600000,
+  "fixture_role": "Injected anomaly",
+  "strain_microstrain": 180.0,
+  "baseline_mean": 151.6337,
+  "baseline_sample_sd": 2.5733,
+  "deviation": 28.3663,
+  "limit_3sd": 7.7199,
+  "z": 11.023,
+  "increase_pct": 18.71
+ },
+ "finished_utc": "2026-12-22T01:18:58.677+00:00",
+ "input": {
+  "file": "replay_input.csv",
+  "data_origin": [
+   "synthetic"
+  ],
+  "sha256": "51525a9c9d1d8fae366b9c3e9cc20a73278d8629cf8f7e1b83fa400ac9412114"
+ },
+ "environment": {
+  "python": "3.13.18",
+  "system": "Linux",
+  "rdflib": "6.3.2",
+  "pyshacl": "0.23.0",
+  "ifcopenshell": "0.9.0.post1"
+ }
+}

@@ -10,7 +10,7 @@
 ## Python-only Installation
 
 ```bash
-git clone https://github.com/dlenc-bridge/SDDE-QRF.git
+git clone https://github.com/Dongwook1982/SDDE-QRF.git
 cd SDDE-QRF
 python -m venv .venv
 source .venv/bin/activate       # Windows: .venv\Scripts\activate
@@ -22,13 +22,13 @@ python -m spacy download en_core_web_sm
 
 ```bash
 # Clone and start all services
-git clone https://github.com/dlenc-bridge/SDDE-QRF.git
+git clone https://github.com/Dongwook1982/SDDE-QRF.git
 cd SDDE-QRF
 docker-compose up -d
 
 # Check service health
 docker-compose ps
-curl http://localhost:3030/$/ping   # Fuseki
+curl 'http://localhost:3030/$/ping'   # Fuseki
 curl http://localhost:7200/         # GraphDB
 ```
 
@@ -46,11 +46,6 @@ python scripts/run_validation.py \
     --verbose
 ```
 
-## Downloading the Full Dataset
+## Project dataset
 
-The primary 2.1 GB IFC dataset is on Zenodo:
-
-```bash
-# Download via zenodo_get (pip install zenodo-get)
-zenodo_get 10.5281/zenodo.XXXXXXX
-```
+The 2.1 GB project IFC model is available from the corresponding author on reasonable request.

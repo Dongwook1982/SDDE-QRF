@@ -1,6 +1,0 @@
-KPI,Conventional,Proposed,Improvement,p_value
-Data inconsistencies,405,217.0,-46.2%,<0.001
-Compliance time (min),46.1,18.4,-60.1%,<0.001
-Recall (%),62.1,81.9,+19.8pp,—
-FN rate (%),37.9,18.1,-19.8pp,0.016
-DT latency (ms),N/A,225.0,225ms achieved,—

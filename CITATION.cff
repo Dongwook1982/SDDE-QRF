@@ -6,12 +6,12 @@ abstract: >
   Four-layer open-source framework for standardized digital data exchange and
   automated quality review in civil infrastructure management, integrating
   IFC 4.3, 134 SHACL shapes, 22 SWRL rules, and a real-time MQTT–Kafka–Flink
-  digital twin pipeline. Validated on a 245,321-entity bridge IFC dataset.
-version: "1.0.0"
-date-released: "2026-06-01"
-doi: 10.5281/zenodo.XXXXXXX
-url: https://github.com/dlenc-bridge/SDDE-QRF
-repository-code: https://github.com/dlenc-bridge/SDDE-QRF
+  digital twin pipeline. Validated on one bridge IFC model (2.1 GB).
+version: "1.1.0"
+date-released: "2026-12-22"
+doi: 10.5281/zenodo.25511378
+url: https://github.com/Dongwook1982/SDDE-QRF
+repository-code: https://github.com/Dongwook1982/SDDE-QRF
 license: MIT
 keywords:
   - BIM
@@ -29,7 +29,7 @@ authors:
     orcid: https://orcid.org/0000-0002-0721-5114
     affiliation: >
       Civil Smart Engineering Team, Civil Engineering Division,
-      DL E&C Co., Ltd., Seoul 03144, Republic of Korea
+      DL E&C Co., Ltd., Seoul 07800, Republic of Korea
     email: clearup7@nate.com
 preferred-citation:
   type: article
@@ -42,23 +42,20 @@ preferred-citation:
       orcid: https://orcid.org/0000-0002-0721-5114
       affiliation: >
         Civil Smart Engineering Team, Civil Engineering Division,
-        DL E&C Co., Ltd., Seoul 03144, Republic of Korea
+        DL E&C Co., Ltd., Seoul 07800, Republic of Korea
   journal: "Journal of Computing in Civil Engineering"
   publisher:
     name: "American Society of Civil Engineers"
   year: 2026
-  month: 6
-  doi: 10.1061/JCCEE5.CPENG-XXXX
-  url: https://ascelibrary.org/doi/10.1061/JCCEE5.CPENG-XXXX
-  version: "1.0.0"
-  repository-code: https://github.com/dlenc-bridge/SDDE-QRF
-  notes: "Manuscript CPENG-8522. Dataset DOI: 10.5281/zenodo.XXXXXXX"
+  status: submitted
+  repository-code: https://github.com/Dongwook1982/SDDE-QRF
+  notes: "Manuscript CPENG-8522, under review. Archive DOI: 10.5281/zenodo.25511378"
   abstract: >
     This paper presents and validates a standardized digital data exchange and
     quality review framework comprising four layers: IFC 4.3 data standardization,
-    134-shape SHACL rule encoding, automated compliance checking (46.2% reduction
-    in inconsistencies; 60.1% reduction in compliance time), and real-time digital
-    twin integration (225 ms end-to-end latency over 26.7 million sensor events).
+    134-shape SHACL rule encoding, automated compliance checking (46.4% reduction
+    in inconsistencies; 49.2% reduction in end-to-end compliance-checking time), and real-time digital
+    twin integration (225 ms mean streaming latency over 26.7 million sensor events).
 references:
   - type: software
     title: "IfcOpenShell"

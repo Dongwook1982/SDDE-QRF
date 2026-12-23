@@ -1,0 +1,13 @@
+entity_id,source_type,attribute,kind,value,reference
+COL01,BIM,LoadCapacity,required,,
+COL01,BIM,FireRating,required,120,
+COL01,GIS,height_m,length_m,6.35,6.20
+COL02,GIS,height_m,length_m,6.28,6.20
+COL01,GIS,position,coordinate_m,100.0;200.0,100.0;200.0
+COL02,GIS,position,coordinate_m,150.05;200.0,150.0;200.0
+STR-P1-A,IOT,gauge_factor,numeric,2.10,2.10
+STR-P1-B,IOT,gauge_factor,numeric,2.18,2.10
+STR-P1-A,IOT,unit,text,microstrain,microstrain
+COL01,FM,Component.Type,required,,
+COL01,FM,ConcreteGrade,numeric,30,30
+COL02,FM,Component.Name,text,column-p1-b,Column-P1-B

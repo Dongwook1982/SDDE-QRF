@@ -2,7 +2,7 @@ FROM python:3.11-slim
 
 LABEL maintainer="Dongwook Kim <clearup7@nate.com>"
 LABEL description="SDDE-QRF: Standardized Digital Data Exchange and Quality Review Framework"
-LABEL version="1.0.0"
+LABEL version="1.1.0"
 
 # Install system dependencies
 RUN apt-get update && apt-get install -y \

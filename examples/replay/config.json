@@ -1,0 +1,8 @@
+{
+ "note": "Assumed test inputs. The condition index values are not calculated from the strain signal.",
+ "condition_index_before": 78.4,
+ "condition_index_after_cases": [69.3, 71.9],
+ "alert_threshold": 70.0,
+ "alert_rule": "before >= threshold and after < threshold",
+ "ifc_model": "data/reference_models/ref_model_03_mixed_violations.ifc"
+}

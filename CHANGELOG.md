@@ -6,6 +6,52 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ---
 
+## [1.1.0] - 2026-12-22
+
+DOI: https://doi.org/10.5281/zenodo.25511378 (v1.0.0: https://doi.org/10.5281/zenodo.21667526)
+
+Corrective release prepared with the second revision of manuscript CPENG-8522. The generative AI tool
+Claude (Anthropic) was used to write and test code in this release.
+
+### Fixed
+
+- `ifc_to_rdf.py`: property names were lower-cased (`loadcapacity`), so no SHACL path matched.
+  They now follow the ontology (`loadCapacity`). Added seven IFC classes that shapes target but
+  the converter skipped, and the IFC attributes and relations used by the completeness shapes.
+- `shacl_validator.py`: the results parser was a stub that returned an empty list. Violations are
+  now reported with their rule id. Default inference is `none`.
+- `streaming_pipeline.py`: the strain filter now uses the mean and standard deviation of a rolling
+  10-minute baseline. Units are checked.
+- Strain unit in the sample sensor file: `MPa` changed to `microstrain`. The file is synthetic and
+  the unit label was wrong.
+- DOI placeholders, repository URL and affiliation postcode.
+
+### Added
+
+- `scripts/audit_inconsistencies.py`, `scripts/apply_crs_offset.py`, `data/sensor_guid_lookup.json`
+  and `docs/scoring_rubric.md`. These were referred to earlier but were not in v1.0.0.
+- Five regenerated reference models with 47 seeded violations, an answer key and a scoring script.
+  In v1.0.0, models 01-02 held only some of the listed violations and models 03-05 held none.
+- `swrl_engine.py`, and executable text for SWRL rules S07-S22 (titles only in v1.0.0). These 16
+  rules are pending expert verification.
+- `scripts/count_ifc_entities.py`: streaming count of IFC instances by class, with physical members
+  listed separately, and its tests.
+- `examples/replay` (synthetic signal, script, execution log) and `examples/reproduce_paper/make_figures.py`.
+
+### Removed
+
+- All t-statistics, p-values, effect sizes, standard deviations and confidence intervals attached to
+  deterministic results. Results are descriptive.
+- Scripts that printed published values under the label "reproduce".
+- IFC entity counts, and the scalability comparison based on them. Model size is described by file size
+  and number of RDF triples.
+
+### Corrected values
+
+- Inconsistency reduction 46.2% to 46.4% (188/405). Reference-model FP rate 8.2% to 9.0% (12/134).
+
+---
+
 ## [1.0.0] — 2026-06-01
 
 ### Initial Release
@@ -13,7 +59,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 Associated with:
 > Kim, D. (2026). "Standardized Digital Data Exchange and Quality Review
 > Framework for Infrastructure Management." *J. Comput. Civ. Eng.*, ASCE.
-> Manuscript CPENG-8522. DOI: https://doi.org/10.5281/zenodo.XXXXXXX
+> Manuscript CPENG-8522. DOI: https://doi.org/10.5281/zenodo.21667526
 
 ### Added — SHACL Rule Library (134 shapes)
 
@@ -27,7 +73,7 @@ Associated with:
 | `shacl_library/cobie_handover/` | 11 | COBie 2.4 |
 
 Expert verification: 5 domain experts, Cohen's κ = 0.84.  
-Reference model testing: 0 false negatives on 47 known violations (FP rate = 8.2%).
+Reference model testing reported for this release: see the corrections in 1.1.0.
 
 ### Added — SWRL Rules (22 rules)
 
@@ -40,7 +86,6 @@ Reference model testing: 0 false negatives on 47 known violations (FP rate = 8.2
 - `src/ifc_parser/ifc_to_rdf.py` — IfcOpenShell 0.7.0 IFC→RDF serializer
 - `src/compliance/shacl_validator.py` — PySHACL 0.23 validation wrapper
 - `src/digital_twin/streaming_pipeline.py` — MQTT–Kafka–Flink consumer
-- `src/standardization/` — Multi-domain data harmonization
 - `src/utils/rdf_utils.py` — RDF graph utilities
 
 ### Added — Bridge Domain Ontology
@@ -72,19 +117,16 @@ Reference model testing: 0 false negatives on 47 known violations (FP rate = 8.2
 - `docs/paper_mapping.md` — Mapping from paper Figures/Tables to repository files
 - `metadata.json` — Zenodo-compatible dataset metadata
 
-### Validated Performance (Paper §Results)
+### Performance table
 
-| Metric | Conventional | Proposed | Test |
-|---|---|---|---|
-| Data inconsistencies | 405 | 217 (−46.2%) | *t*(9)=61.4, *p*<0.001 |
-| Compliance time (min) | 46.1 | 18.4 (−60.1%) | *t*(9)=18.3, *p*<0.001 |
-| False-negative rate | 37.9% | 18.1% (−19.8 pp) | *t*(2)=7.8, *p*=0.016 |
-| DT latency (ms) | — | 225 (σ=31) | 26.7M events, 72 hr |
+The table published with this release contained inferential statistics that are no longer used. See
+1.1.0.
 
 ---
 
 ## [Unreleased]
 
 - Extend SHACL library to tunnel and railway infrastructure types
+- Expert verification of SWRL rules S07-S22
 - LLM-based automatic SHACL generation from regulatory text
 - Physics-informed neural network deterioration model

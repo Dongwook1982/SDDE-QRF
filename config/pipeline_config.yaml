@@ -10,7 +10,7 @@ data_standardization:
 compliance_checking:
   shapes_dir: "shacl_library/"
   report_output: "results/validation_report.jsonld"
-  inference: "rdfs"          # none | rdfs | owlrl
+  inference: "none"          # none | rdfs | owlrl
 
 digital_twin:
   enabled: false             # Set to true to enable streaming

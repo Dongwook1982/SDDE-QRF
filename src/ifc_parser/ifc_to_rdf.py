@@ -14,6 +14,7 @@ Usage:
 
 from __future__ import annotations
 import logging
+from decimal import Decimal
 from pathlib import Path
 from typing import Optional
 
@@ -42,10 +43,14 @@ class IFCtoRDFConverter:
                           substantially without benefit for rule checking).
     """
 
+    # Every class targeted by at least one shape or SWRL rule. v1.0.0 omitted
+    # IfcPile, IfcRailing, IfcCurtainWall, IfcSpace, IfcBuildingStorey,
+    # IfcOrganization and IfcStructuralMember, so shapes on them never fired.
     SUPPORTED_CLASSES = [
         "IfcColumn", "IfcBeam", "IfcSlab", "IfcWall", "IfcMember",
-        "IfcBuildingElementProxy", "IfcTendon", "IfcCovering",
-        "IfcTypeObject", "IfcElement",
+        "IfcBuildingElementProxy", "IfcTendon", "IfcCovering", "IfcPile",
+        "IfcRailing", "IfcCurtainWall", "IfcSpace", "IfcBuildingStorey",
+        "IfcOrganization", "IfcStructuralMember", "IfcTypeObject", "IfcElement",
     ]
 
     def __init__(
@@ -53,10 +58,12 @@ class IFCtoRDFConverter:
         ifc_path: str | Path,
         ontology_path: Optional[str | Path] = None,
         include_geometry: bool = False,
+        merge_ontology: bool = False,
     ) -> None:
         self.ifc_path = Path(ifc_path)
         self.ontology_path = Path(ontology_path) if ontology_path else None
         self.include_geometry = include_geometry
+        self.merge_ontology = merge_ontology
         self._model: Optional[ifcopenshell.file] = None
         self._graph: Optional[Graph] = None
 
@@ -78,8 +85,9 @@ class IFCtoRDFConverter:
         g.bind("owl",  OWL)
         g.bind("xsd",  XSD)
 
-        # Load base ontology if provided
-        if self.ontology_path and self.ontology_path.exists():
+        # Optional: merge the ontology. Off by default because rdfs:domain
+        # axioms would add inferred types and make unrelated shapes fire.
+        if self.merge_ontology and self.ontology_path and self.ontology_path.exists():
             g.parse(str(self.ontology_path), format="turtle")
             logger.info(f"Loaded ontology: {self.ontology_path}")
 
@@ -102,22 +110,54 @@ class IFCtoRDFConverter:
             return
 
         for pset_name, props in psets.items():
+            # Presence of the property set itself (COMP_07 to COMP_09)
+            g.add((element_uri, EX[pset_name], Literal(True)))
             for prop_name, value in props.items():
-                if value is None:
+                if value is None or prop_name == "id":
                     continue
-                # Map property names to ontology predicates
-                predicate = EX[self._camel_case(prop_name)]
-                if isinstance(value, (int, float)):
-                    g.add((element_uri, predicate, Literal(value, datatype=XSD.decimal)))
-                elif isinstance(value, bool):
-                    g.add((element_uri, predicate, Literal(value, datatype=XSD.boolean)))
-                elif isinstance(value, str):
-                    g.add((element_uri, predicate, Literal(value)))
+                g.add((element_uri, EX[self._camel_case(prop_name)], self._literal(value)))
+
+    @staticmethod
+    def _literal(value) -> Literal:
+        """Typed literal. bool is tested first: bool is a subclass of int."""
+        if isinstance(value, bool):
+            return Literal(value, datatype=XSD.boolean)
+        if isinstance(value, (int, float)):
+            return Literal(Decimal(repr(value)), datatype=XSD.decimal)
+        return Literal(str(value))
 
     @staticmethod
     def _camel_case(name: str) -> str:
+        """IFC PascalCase to ontology lowerCamelCase: LoadCapacity -> loadCapacity.
+
+        v1.0.0 lower-cased the whole first token (LoadCapacity -> loadcapacity),
+        which did not match any sh:path in the SHACL library.
+        """
         parts = name.replace("-", "_").split("_")
-        return parts[0].lower() + "".join(p.capitalize() for p in parts[1:])
+        head = parts[0][:1].lower() + parts[0][1:]
+        return head + "".join(p[:1].upper() + p[1:] for p in parts[1:])
+
+    def _add_schema_attributes(self, g: Graph, element, uri: URIRef) -> None:
+        """Assert IFC schema attributes and relations used by completeness shapes."""
+        def put(name, value):
+            if value not in (None, "", ()):
+                g.add((uri, EX[name], self._literal(value)))
+
+        put("Name", getattr(element, "Name", None))
+        put("description", getattr(element, "Description", None))
+        if getattr(element, "ObjectPlacement", None) is not None:
+            put("objectPlacement", True)
+        if getattr(element, "Representation", None) is not None:
+            put("productRepresentation", True)
+        put("elevation", getattr(element, "Elevation", None))
+        if getattr(element, "IsTypedBy", None):
+            put("typeObjectReference", element.IsTypedBy[0].RelatingType.GlobalId)
+        for rel in getattr(element, "HasAssociations", None) or ():
+            if rel.is_a("IfcRelAssociatesMaterial"):
+                put("materialConstituentSet", True)
+                put("materialLayers", True)
+            elif rel.is_a("IfcRelAssociatesClassification"):
+                put("classificationReference", True)
 
     def convert(self) -> Graph:
         """
@@ -133,7 +173,10 @@ class IFCtoRDFConverter:
         triple_count_before = len(g)
 
         for ifc_class in self.SUPPORTED_CLASSES:
-            elements = model.by_type(ifc_class)
+            try:
+                elements = model.by_type(ifc_class)
+            except RuntimeError:  # class absent from this schema version
+                continue
             for element in elements:
                 uri = self._element_to_uri(element)
 
@@ -147,6 +190,9 @@ class IFCtoRDFConverter:
                 # GlobalId
                 if hasattr(element, "GlobalId"):
                     g.add((uri, EX.GlobalId, Literal(element.GlobalId)))
+
+                # Schema attributes and relations
+                self._add_schema_attributes(g, element, uri)
 
                 # Property sets
                 self._add_property_sets(g, element, uri)
